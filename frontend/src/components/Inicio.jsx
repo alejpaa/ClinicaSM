@@ -1,11 +1,12 @@
-{/*import pediatria from '../assets/img_pediatria.png'*/}
 import CarruselImage from './CarruselImage';
+import SearchBar from './SearchBar';
 
 const Inicio = () => {
   return (
     <div>
         <div>
             <CarruselImage />
+            <SearchBar/>
         </div>
     </div>
   )
