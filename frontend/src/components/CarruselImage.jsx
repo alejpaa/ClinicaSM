@@ -35,13 +35,13 @@ const CarruselImage = () => {
     }, [currentIndex])
 
     return ( 
-        <div class="relative w-260 mx-auto overflow-hidden rounded-lg shadow-lg shadow-blue-200 m-4">
+        <div class="relative w-full h-260 p-4 mx-auto overflow-hidden rounded-lg shadow-lg shadow-blue-200 m-4">
             <div class="w-full h-0 pb-[44%] relative">
                 <img
                     key={currentIndex}
                     src={images[currentIndex]} 
                     alt={`Image ${currentIndex + 1}`} 
-                    class="w-full h-120 object-cover rounded-lg"
+                    class="w-full h-260 object-cover rounded-lg"
                 />
             </div>
             <button 
