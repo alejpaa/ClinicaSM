@@ -23,7 +23,10 @@
     font-family: 'Montserrat', sans-serif;
     font-weight: bold;
     text-align: center;
-    font-size: 35px;
+    font-size: 350%;
+    width: 50%;
+    height: 12%;
+
 }
 /*elementos del formulario*/
 
@@ -31,24 +34,66 @@
   font-family: "Montserrat", sans-serif;
   font-optical-sizing: auto;
   font-weight: 700; /*indica grosor de la letra*/
-  
-
   width: 100%;
-  padding-left: 20%;
+  height: 7%;
+  padding-left: 10%;
   font-style: normal;
   text-align: left;
   font-size: 160%;
   color: black;
 }
-
-.input{
-  border-radius: 25px;
-  width: 80%;
-  height: 8%; 
-  border: 1px solid #ccc;  /* gris claro */
-  font-size: 25px;
+.div-input{
+  display: flex;
+  flex-direction: column;
+  height: 30%;
+  width: 100%;
+  align-content: center;
+  justify-content: center;
+  padding-left: 10%;
+  gap: 1%;
+}
+.input-container{
+  height: 50%;
+  position: relative;
+  width: 90%;
   
 }
+/*a partir de aca es para la mini animacion -------------------*/
+.input{
+  border-radius: 25px;
+  width: 90%;
+  height: 50%; 
+  border: 1px solid #ccc;  /* gris claro */
+  font-size: 25px;
+  padding-left: 3%;
+  background: none;
+  outline: none;
+  /*desde aca nuevo*/
+  padding: 20px 10px 10px 10px;
+}
+.input:focus {
+  border-color: #00bfff;
+  
+}
+.floating-label {
+  position: absolute;
+  left: 15px;
+  top: 20px;
+  color: #999;
+  font-size: 20px;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  background-color: white;
+}
+.input:focus + .floating-label,
+.input:not(:placeholder-shown) + .floating-label {
+  top: -10px;
+  left: 15px;
+  font-size: 14px;
+  color: #00bfff;
+  
+}
+/*hasta aca ------------------------------*/
 
 .ingresar{
   background-color: blue;

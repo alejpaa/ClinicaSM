@@ -1,10 +1,10 @@
 import './Login.css'
-import imagen from './intro-stella.png';
+import imagen from '../assets/intro-stella.png';
 import { FaFacebookF } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc'
 
 
-export const BodyDatos =() =>{
+export const Login =() =>{
     return(
         <div className = "dividir"> 
             <section className = "section">
@@ -15,11 +15,21 @@ export const BodyDatos =() =>{
                     <h1> Inicia Sesión</h1>
                  </header>
                 <p className='subtitulo'>Ingresa tus datos</p>
-        
-                <input type="email" placeholder="Correo Electrónico" className='input' />
-                <br/>
-                <input type="password" placeholder="Contraseña" className='input' />
-                <br/>
+                <div className='div-input'>
+                    <div className="input-container">
+                        
+                        <input type="email" required className="input" placeholder=" "  />
+                        <label className="floating-label">Correo Electrónico</label>
+                        
+                    </div>
+                    <div className="input-container">
+                        
+                        <input type="password" required className="input" placeholder=" "  />
+                        <label className="floating-label">Contraseña</label>
+                        
+                    </div>
+                </div>
+                
                 <div className="recuperar">
                 <a className="olvidar_contraseña">Olvidé mi contraseña</a>
                 </div>
