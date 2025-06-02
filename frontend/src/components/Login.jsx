@@ -2,9 +2,20 @@ import './Login.css'
 import imagen from '../assets/intro-stella.png';
 import { FaFacebookF } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc'
-
+import { Input } from './Input';
+import { useRef } from 'react';
 
 export const Login =() =>{
+
+    const emailRef = useRef();
+    const contraseñaRef = useRef();
+
+    const  handleLogin = () =>{
+        console.log("email: "+emailRef.current.value) //.value porque el Ref hace refeernica a un input
+        console.log("email: "+contraseñaRef.current.value)
+    }
+
+
     return(
         <div className = "dividir"> 
             <section className = "section">
@@ -15,19 +26,10 @@ export const Login =() =>{
                     <h1> Inicia Sesión</h1>
                  </header>
                 <p className='subtitulo'>Ingresa tus datos</p>
+
                 <div className='div-input'>
-                    <div className="input-container">
-                        
-                        <input type="email" required className="input" placeholder=" "  />
-                        <label className="floating-label">Correo Electrónico</label>
-                        
-                    </div>
-                    <div className="input-container">
-                        
-                        <input type="password" required className="input" placeholder=" "  />
-                        <label className="floating-label">Contraseña</label>
-                        
-                    </div>
+                    <Input type={"email"} label={"Correo electronico"}  name={"email"} ref={emailRef} />
+                     <Input type={"password"} label={"Constraseña"}   name={"password"} ref={contraseñaRef} />
                 </div>
                 
                 <div className="recuperar">
