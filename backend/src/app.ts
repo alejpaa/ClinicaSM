@@ -13,7 +13,7 @@ app.use(express.json());
 
 // Rutas base (puedes importar tus rutas aquí)
 app.get('/', (_req, res) => {
-  res.json({ message: 'API Clínica funcionando' });
+  res.json({ message: 'API Clinica' });
 });
 
 app.use('/',routes)

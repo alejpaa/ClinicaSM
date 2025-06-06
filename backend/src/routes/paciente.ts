@@ -1,10 +1,10 @@
 import { Router } from "express";
+import { registrarPaciente } from "../controllers/pacienteController";
+import { validarPaciente } from "../middleware/validarRegistroPaciente";
 
 const router = Router();
 
-//router.post("/registrar", registrarPciente);
-router.get("/ola", (_req, res) => {
-  res.json({ message: "Hola desde la ruta de paciente" });
-});
+// Usa el spread operator para pasar cada función del array como middleware individual
+router.post("/registrar", registrarPaciente);
 
-export default router;
+export default router; 
