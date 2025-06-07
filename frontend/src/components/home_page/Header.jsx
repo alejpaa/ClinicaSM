@@ -1,11 +1,11 @@
+import logo from '../../assets/logo_clinica.png'
 
-function Header() {
-
+const Header = () => {
   return (
     <>
         <header class="bg-blue-800 py-2 relative rounded-3xl shadow-lg shadow-blue-200 m-4">
           <div class="container mx-auto flex justify-between items-center">
-            <img src="./src/assets/logo_clinica.png" alt="Logo" class="mx-auto m-1 w-14 h-14"/>
+            <img src={logo} alt="Logo" class="mx-auto m-1 w-14 h-14"/>
             <div class="flex flex-grow items-center justify-between font-semibold text-white">
               <div class=" container flex space-x-4 justify-center items-center">
                 <a href="/" class=" hover:text-blue-300 mr-7">INICIO</a>
