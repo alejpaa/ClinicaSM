@@ -53,7 +53,7 @@
   gap: 1%;
 }
 .input-container{
-  height: 50%;
+  height: 100%;
   position: relative;
   width: 90%;
   
@@ -62,7 +62,7 @@
 .input{
   border-radius: 25px;
   width: 90%;
-  height: 50%; 
+  height: 100%; 
   border: 1px solid #ccc;  /* gris claro */
   font-size: 25px;
   padding-left: 3%;
