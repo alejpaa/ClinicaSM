@@ -6,32 +6,42 @@ export async function crearPaciente(paciente: Paciente) {
   const {
     dni,
     correo,
-    password,
+    contraseña,
     nombre,
     apellido,
     fecha_nacimiento,
     direccion,
     telefono,
-    sexo,
-    tipo_documento
+    sexo
   } = paciente;
 
   await pool.execute(
     `INSERT INTO paciente (
-      dni, correo, password, nombre, apellido, fecha_nacimiento,
-      direccion, telefono, sexo ,tipo_documento
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?,?)`,
+      dni, correo, contraseña, nombre, apellido, fecha_nacimiento,
+      direccion, telefono, sexo
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       dni,
       correo,
-      password,
+      contraseña,
       nombre,
       apellido,
       fecha_nacimiento,
       direccion,
       telefono,
-      sexo,
-      tipo_documento
+      sexo
     ]
   );
+}
+
+// Busca el paciente solo por correo
+export async function buscarPacientePorCorreo(correo: string): Promise<Paciente | null> {
+  const [rows] = await pool.execute(
+    `SELECT * FROM paciente WHERE correo = ?`,
+    [correo]
+  );
+  if (Array.isArray(rows) && rows.length > 0) {
+    return rows[0] as Paciente;
+  }
+  return null;
 }
