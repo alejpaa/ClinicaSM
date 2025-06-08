@@ -1,0 +1,83 @@
+import enfermera from "../../assets/img_enfermera.png"
+import doctor from "../../assets/img_doctor_home.png"
+import ambiente from "../../assets/icons/ambiente_home.svg"
+import maletin from "../../assets/icons/medico_home.svg"
+import especialidades from "../../assets/icons/heart_home.svg"
+
+const Nosotros = () =>{
+  return (
+    <div>
+      <section className="bg-white py-12 px-6 md:px-20 text-gray-800">
+        <div className="max-w-6xl mx-auto space-y-12">
+          <div className="text-center bg-blue-200 rounded-b-2xl shadow-lg p-8 mb-12">
+            <h1 className="text-4xl font-bold text-blue-700 mb-2">Nosotros</h1>
+            <p className="text-lg text-gray-600">
+              En Clínica San Marcos estamos comprometidos con el bienestar de nuestros pacientes y sus familias.
+              Ofrecemos una atención médica integral, combinando tecnología de vanguardia con un equipo humano profesional y cercano.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12">
+            <div>
+              <h2 className="text-3xl font-semibold text-blue-600 mb-2">Excelencia médica con calidez humana</h2>
+              <p className="text-xl text-gray-700">
+                Nuestra misión es llevar tranquilidad a cada paso del tratamiento. Contamos con instalaciones equipadas
+                y protocolos de calidad, siempre respaldados por valores éticos y un equipo médico altamente capacitado.
+              </p>
+            </div>
+
+            <div>
+              <img src={doctor} alt="Doctor" className="w-full h-60 object-cover rounded-lg shadow-md mb-4" />
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12">
+            <div>
+              <img src={enfermera} alt="Enfermera" className="w-full h-60 object-cover rounded-lg shadow-md mb-4" />
+            </div>
+
+            <div>
+              <h2 className="text-3xl font-semibold text-blue-600 mb-2">Nuestro equipo</h2>
+              <p className="text-xl text-gray-700">
+                Médicos, enfermeros y técnicos en salud que comparten el compromiso de tu cuidado. Fomentamos la capacitación constante
+                y el trabajo colaborativo para garantizar una atención humana y profesional en todo momento.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-bold text-blue-600 text-center mb-6 ">¿Por qué elegirnos?</h3>
+              <div className="grid md:grid-cols-3 gap-10">
+                <div className="text-center p-4 rounded-3xl shadow-xl hover:bg-neutral-100">
+                  <img src={maletin} alt="Maletín médico" className="w-12 h-12 mx-auto mb-4" />
+                  <p className="font-bold">Experiencia comprobada</p>
+                  <p className="">Cientos de pacientes confían en nosotros cada año</p>
+                </div>
+                <div className="text-center p-4 rounded-3xl shadow-xl hover:bg-neutral-100">
+                  <img src={ambiente} alt="Maletín médico" className="w-12 h-12 mx-auto mb-4" />
+                  <p className="font-bold">Ambiente seguro y moderno</p>
+                  <p className="">Consultorios ordenados y equipados para brindarte confianza y tranquilidad</p>
+                </div>
+                <div className="text-center p-4 rounded-3xl shadow-xl hover:bg-neutral-100">
+                  <img src={especialidades} alt="Maletín médico" className="w-12 h-12 mx-auto mb-4" />
+                  <p className="font-bold">Variedad de especialidades</p>
+                  <p className="">+30 especialidades para cuidar de ti y tus seres queridos</p>
+                </div>
+              </div>
+          </div>
+
+          <div className="text-center mt-12">
+            <p className="text-2xl font-semibold italic text-blue-700">
+              Clínica San Marcos, tu lugar de confianza para cuidar tu salud y la de los tuyos
+            </p>
+            <p className="text-2xl italic text-gray-600">
+              Porque la mejor medicina combina técnica, calidez y compromiso.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+export default Nosotros
