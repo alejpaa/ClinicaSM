@@ -53,15 +53,17 @@
   gap: 1%;
 }
 .input-container{
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
   height: 100%;
   position: relative;
-  width: 90%;
+  width: 100%;
   
 }
 /*a partir de aca es para la mini animacion -------------------*/
 .input{
   border-radius: 25px;
-  width: 90%;
+  width: 100%;
   height: 100%; 
   border: 1px solid #ccc;  /* gris claro */
   font-size: 25px;

@@ -28,7 +28,7 @@
     align-items: flex-start;
     justify-content: flex-start; /* Muy importante: arriba, no al centro */
     margin-left: 10%;
-    padding-right: 10%;
+    padding-right: 13%;
     overflow-y: auto; /* SOLO ESTA PARTE scrollea */
     gap: 18px;
     position: relative;
@@ -50,7 +50,7 @@
 .fecha-genero{
     display: flex;
     flex-direction: row;
-    width: 84%;
+    width: 100%;
     height: 200%;
 
     gap: 11px;
@@ -65,9 +65,9 @@
 .identificacion{
     display: flex;
     flex-direction: row;
-    width: 85%;
+    width: 100%;
     
-     gap: 15px;
+    gap: 15px;
 }
 .info-general{
     display: flex;
@@ -101,13 +101,14 @@
   font-weight: 700; /*indica grosor de la letra*/
   font-style: normal;
   border-radius: 50px;
-  width: 85%;
+  width: 100%;
   height: 100%; 
   cursor: pointer;
     padding: 20px;
   border: none; 
   font-size: 25px;
   margin-bottom: 10%;
+  margin-top: 50px;
 }
 .estado-civil{
     width: 94%;
