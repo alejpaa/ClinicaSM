@@ -1,0 +1,84 @@
+.contenedor{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding-left: 10%;
+    padding-right: 10%;
+    border-radius: 20px;
+    gap:50px;
+    /*background-color: white;*/
+    
+}
+.contenedor-subtitulo-edicion{
+    display: flex;
+    flex-direction: row;
+    
+}
+.titulo-sec{
+    width: 100%;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-size:40px;
+    font-weight: bold;
+    align-content: flex-start;
+    text-align: left;
+    
+}
+.Identificacion{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    border-radius: 20px;
+    border: 2px solid #bec6e1;
+    padding: 2% 2% 2% 2%;
+    
+}
+.informacion-de-salud{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    border-radius: 20px;
+    border: 2px solid #bec6e1;
+    padding: 2% 2% 2% 2%;
+}
+.gestion-contraseña{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    border-radius: 20px;
+    border: 2px solid #bec6e1;
+    padding: 2% 2% 2% 2%;
+}
+.contenedor-inputs{
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+}
+.boton-actualizar{
+    cursor: pointer;
+}
+.contenedor-guadar-cambios{
+    display: flex;
+    justify-content: center;
+}
+.guardar-cambios{
+    display: flex;
+    flex-direction: row;
+    cursor: pointer;
+    background-color: blue;
+    color: azure;
+    justify-content: center;
+    align-items: center;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700; /*indica grosor de la letra*/
+    font-style: normal;
+    border-radius: 50px;
+    width: 50%;
+    height: 60px;
+}
+.guardar-cambios:hover {
+    background-color: #60A5FA; 
+    color: #1E40AF; 
+    box-shadow: 0 0 10px rgba(30, 64, 175, 0.4); 
+}
