@@ -67,12 +67,12 @@ const Nosotros = () =>{
           </div>
 
           <div className="text-center mt-12">
-            <p className="text-2xl font-semibold italic text-blue-700">
+            <h2 className="text-2xl font-semibold italic text-blue-600">
               Clínica San Marcos, tu lugar de confianza para cuidar tu salud y la de los tuyos
-            </p>
-            <p className="text-2xl italic text-gray-600">
+            </h2>
+            <h2 className="text-2xl italic text-gray-600">
               Porque la mejor medicina combina técnica, calidez y compromiso.
-            </p>
+            </h2>
           </div>
         </div>
       </section>

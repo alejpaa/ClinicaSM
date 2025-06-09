@@ -5,15 +5,15 @@ import { FcGoogle } from 'react-icons/fc'
 import { Input } from './Input';
 import { useRef } from 'react';
 
-export const Login =() =>{
+const Login =() =>{
 
     const emailRef = useRef();
     const contraseñaRef = useRef();
 
-    const  handleLogin = () =>{
+    {/*const  handleLogin = () =>{
         console.log("email: "+emailRef.current.value) //.value porque el Ref hace refeernica a un input
         console.log("email: "+contraseñaRef.current.value)
-    }
+    }*/}
 
 
     return(
@@ -24,12 +24,12 @@ export const Login =() =>{
             <section className = "section">
                 <header className='header'>
                     <h1> Inicia Sesión</h1>
-                 </header>
+                </header>
                 <p className='subtitulo'>Ingresa tus datos</p>
 
                 <div className='div-input'>
                     <Input type={"email"} label={"Correo electronico"}  name={"email"} ref={emailRef} />
-                     <Input type={"password"} label={"Constraseña"}   name={"password"} ref={contraseñaRef} />
+                    <Input type={"password"} label={"Constraseña"}   name={"password"} ref={contraseñaRef} />
                 </div>
                 
                 <div className="recuperar">
@@ -61,3 +61,5 @@ export const Login =() =>{
         </div>
     )
 }
+
+export default Login

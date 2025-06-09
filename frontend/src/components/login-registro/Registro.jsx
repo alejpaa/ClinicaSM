@@ -1,11 +1,11 @@
-import { Login } from "./Login"
-import { useRef } from "react"
+//import { Login } from "./Login"
+//import { useRef } from "react"
 import "./Registro.css"
 import { Input } from "./Input"
 import imagen from '../../assets/imgRegistro.jpg';
 import { Selector } from "./Selector";
 
-export const Registro = ()=>{
+const Registro = ()=>{
     return(
         <div className="div-general">
             <div className="seccion-imagen">
@@ -39,11 +39,12 @@ export const Registro = ()=>{
                     {/*<div className="estado-civil">
                         <Selector label={"Estado Civil"} options={[]}/>
                     </div>*/}
-                   
+                  
                     <button className="boton-registrar">Registrarme</button>
               
-        
             </div>
         </div>
     )
 }
+
+export default Registro

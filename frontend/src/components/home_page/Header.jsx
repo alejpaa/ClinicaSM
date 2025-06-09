@@ -15,7 +15,7 @@ const Header = () => {
               </div>
               <div class="flex items-center space-x-4">
                 <a href="/login" class="rounded-2xl p-3 outline hover:bg-blue-200 hover:text-blue-900">INGRESAR</a>
-                <a href="/register" class="rounded-2xl p-3 hover:bg-blue-200 bg-blue-400 hover:text-blue-900">REGISTRARSE</a>
+                <a href="/registro" class="rounded-2xl p-3 hover:bg-blue-200 bg-blue-400 hover:text-blue-900">REGISTRARSE</a>
               </div>
             </div>
           </div>

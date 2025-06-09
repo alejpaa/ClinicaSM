@@ -1,7 +1,7 @@
 import "./Login.css"
-export const Input = ({type,label,name,ref})=>{
+const Input = ({type,label,name,ref})=>{
 
-   
+  
     return(
         <>
             <div className="input-container">
@@ -14,3 +14,5 @@ export const Input = ({type,label,name,ref})=>{
         </>
     )
 }
+
+export { Input }
