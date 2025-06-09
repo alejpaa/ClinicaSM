@@ -1,6 +1,6 @@
 import {useState} from 'react';
 
-function SearchBar({placeholder = "Busca a tu médico o escribe la especialidad", onSearch}) {
+function SearchBar({placeholder = "Busca la especialidad en la que deseas atenderte", onSearch}) {
   const [query, setQuery] = useState("")
 
   const handleChange = (e) => {

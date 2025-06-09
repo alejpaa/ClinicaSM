@@ -9,7 +9,6 @@ import Contactanos from "./Contactanos"
 const Nosotros = () =>{
   return (
     <div>
-      <Header/>
       <section className="bg-white py-12 px-6 md:px-20 text-gray-800">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center bg-blue-200 rounded-b-2xl shadow-lg p-8 mb-12">
@@ -79,7 +78,6 @@ const Nosotros = () =>{
           </div>
         </div>
       </section>
-      <Contactanos/>
     </div>
   )
 }
