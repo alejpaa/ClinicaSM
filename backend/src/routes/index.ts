@@ -5,6 +5,8 @@ import path from 'path';
 const router = Router();
 const routesPath = __dirname;
 
+
+
 // Lee todos los archivos de la carpeta routes excepto index.ts
 fs.readdirSync(routesPath).forEach((file) => {
   if (

@@ -3,13 +3,15 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import routes from './routes/index'
 
+
 dotenv.config();
 
 const app = express();
 
-// Middlewares
+
 app.use(cors());
 app.use(express.json()); 
+
 
 // Rutas base (puedes importar tus rutas aquí)
 app.get('/', (_req, res) => {
