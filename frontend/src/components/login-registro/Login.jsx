@@ -55,7 +55,7 @@ const Login =() =>{
                 <hr className='linea'/>
                 <div className='sin-cuenta'>
                     <p className='parrafo'>¿No tienes una cuenta?</p>
-                    <a className='registro'>Regístrate aquí</a>
+                    <a className='registro-inferior'>Regístrate aquí</a>
                 </div> 
             </section>
         </div>

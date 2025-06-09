@@ -45,12 +45,12 @@
 .div-input{
   display: flex;
   flex-direction: column;
-  height: 30%;
+  height: 20%;
   width: 100%;
   align-content: center;
   justify-content: center;
   padding-left: 10%;
-  gap: 1%;
+  gap: 15%;
 }
 .input-container{
   font-family: "Montserrat", sans-serif;
@@ -58,7 +58,6 @@
   height: 100%;
   position: relative;
   width: 100%;
-  
 }
 /*a partir de aca es para la mini animacion -------------------*/
 .input{
@@ -185,10 +184,10 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap:2%;
+  gap:15%;
 }
 
-.registro{
+.registro-inferior{
   font-family: "Montserrat", sans-serif;
   font-optical-sizing: auto;
   font-weight: 700; /*indica grosor de la letra*/
