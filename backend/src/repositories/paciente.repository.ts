@@ -6,22 +6,23 @@ export class PacienteRepository {
   //Metodo crear un paciente en la base de datos
   static async crear(paciente: Paciente): Promise<void> {
     const {
-      dni, correo, contraseña, nombre, apellido,
+      dni, correo, contraseña, nombre, apellido_paterno,apellido_materno,
       fecha_nacimiento, direccion, telefono, sexo,
       id_grupo_sanguineo, antecedentes_clinicos
     } = paciente;
 
     await pool.execute(
       `INSERT INTO Paciente (
-        dni, correo, contraseña, nombre, apellido, fecha_nacimiento,
+        dni, correo, contraseña, nombre, apellido_paterno,apellido_materno, fecha_nacimiento,
         direccion, telefono, sexo, id_grupo_sanguineo, antecedentes_clinicos
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?)`,
       [
         dni,
         correo ?? null,
         contraseña,
         nombre,
-        apellido,
+        apellido_paterno,
+        apellido_materno,
         fecha_nacimiento,
         direccion ?? null,
         telefono ?? null,

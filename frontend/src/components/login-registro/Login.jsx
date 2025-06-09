@@ -14,8 +14,38 @@ const Login =() =>{
         console.log("email: "+emailRef.current.value) //.value porque el Ref hace refeernica a un input
         console.log("email: "+contraseñaRef.current.value)
     }*/}
+    
+    const handleLogin = async () => {
+        const email = emailRef.current.value;
+        const password = contraseñaRef.current.value;
 
+        if(email.trim() ==="" || password.trim() === "") {
+            alert("Por favor, completa todos los campos.");
+            return;
+        }
+        try{
+            const response =  await fetch("http://localhost:4000/paciente/login",{
+            method : "POST",
+            headers : {
+                "Content-Type": "application/json",
+            },
+            body : JSON.stringify({
+                correo : email,
+                password : password
+            })
+            } )
+            const data = await response.json();
 
+            if(response.ok) {
+                alert("Inicio de sesión exitoso.");
+                console.log(data); 
+            } else {
+                alert("Error en el login: " + data.error);
+            }
+        }catch(error) {
+            console.error("Error al iniciar sesión:", error);
+        } 
+    }
     return(
         <div className = "dividir"> 
             <section className = "section">
@@ -36,7 +66,7 @@ const Login =() =>{
                 <a className="olvidar_contraseña">Olvidé mi contraseña</a>
                 </div>
                 <br/>
-                <button id="ingresaUsuario" className='ingresar'>
+                <button onClick={handleLogin} id="ingresaUsuario" className='ingresar'>
                     Ingresar
                 </button>
                 <hr className='linea'/> 

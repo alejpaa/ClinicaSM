@@ -4,7 +4,8 @@ export interface Paciente {
   correo?: string | null;
   contraseña: string;
   nombre: string;
-  apellido: string;
+  apellido_paterno: string;
+  apellido_materno: string;
   fecha_nacimiento: string;
   direccion?: string | null;
   telefono?: string | null;
