@@ -2,7 +2,7 @@ import React from "react";
 import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const HeaderMedico = ({ nombreMedico = "Dr. Juan Pérez", onLogout }) => {
+const HeaderMedico = ({ nombreMedico, onLogout }) => {
   const fecha = new Date().toLocaleDateString("es-ES", {
     weekday: "long",
     year: "numeric",
