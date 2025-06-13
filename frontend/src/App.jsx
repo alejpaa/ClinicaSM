@@ -4,7 +4,8 @@ import Registro from "./components/login-registro/Registro.jsx"
 import Nosotros from "./components/home_page/Nosotros.jsx"
 
 import Inicio from "./components/medico_inicio/inicio.jsx"
-import Perfil from "./components/medico_inicio/Perfil.jsx"; 
+import Perfil from "./components/medico_inicio/perfil.jsx";
+import CIta from "./components/medico_inicio/cita.jsx" 
 import Triaje from "./components/medico_inicio/triaje.jsx"
 import Horario from "./components/medico_inicio/horario.jsx"
 
@@ -26,6 +27,7 @@ const App = () => {
         <Route path="/medico/:id" element={<MedicoLayout />}>
           <Route index element={<Inicio />} />
           <Route path="perfil" element={<Perfil />} />
+          {/* <Route path="cita" element={<CIta />} /> */}
           <Route path="triaje" element={<Triaje />} />
           <Route path="horario" element={<Horario />} />
         </Route>
