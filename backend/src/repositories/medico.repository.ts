@@ -34,6 +34,19 @@ export class MedicoRepository {
       ]
     );
   }
+  static async buscarPorId(id_medico: number): Promise<Medico | null> {
+    const [rows] = await pool.execute(
+      `SELECT * FROM Medico WHERE id_medico = ?`,
+      [id_medico]
+    );
+
+    if (Array.isArray(rows) && rows.length > 0) {
+      return rows[0] as Medico;
+    }
+
+    return null;
+  }
+  
   static async buscarPorCorreo(correo: string): Promise<Medico | null> {
     const [rows] = await pool.execute(
       `SELECT * FROM Medico WHERE correo = ?`,

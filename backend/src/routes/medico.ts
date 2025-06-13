@@ -1,13 +1,21 @@
 import { Router } from "express";
-import { registrarMedico, loginMedico } from '../controllers/medico.controller';
+import { registrarMedico, loginMedico, obtenerMedico} from '../controllers/medico.controller';
 
 const router = Router();
 
-//Ruta de Prueba
+//Ruta de Prueba 
 router.get('/', (req, res) => {
   res.send('Ruta de médicos funcionando correctamente');
 });
 router.post('/registrar', registrarMedico);
-router.post('/login', loginMedico);
 
+router.get('/:id', async (req, res) => {
+  try {
+    await obtenerMedico(req, res);
+  } catch (error) {
+    console.error('Error en la ruta /:id:', error);
+    const mensaje = error instanceof Error ? error.message : String(error);
+    res.status(500).json({ error: 'Error interno en la ruta', detalle: mensaje });
+  }
+});
 export default router;

@@ -10,4 +10,4 @@ export class EspecialidadService {
     await EspecialidadRepository.crear(especialidad);
   }
 
-}
+}  

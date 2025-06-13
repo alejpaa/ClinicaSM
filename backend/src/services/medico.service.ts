@@ -13,9 +13,12 @@ export class MedicoService {
     if (!passwordValida) return null;
 
     return medico;
+  }  
+  static async obtenerMedico(id_medico: number): Promise<Medico | null> {
+    return await MedicoRepository.buscarPorId(id_medico);
   }
+
   static async registrarMedico(medico: Medico): Promise<void> {
-    // Verificar que el correo no esté duplicado (si se usa)
     if (medico.correo) {
       const existente = await MedicoRepository.buscarPorCorreo(medico.correo);
       if (existente) {
@@ -23,7 +26,6 @@ export class MedicoService {
       }
     }
 
-    // Hashear la contraseña antes de guardar
     const hashedPassword = await bcrypt.hash(medico.contraseña, 10);
     medico.contraseña = hashedPassword;
 

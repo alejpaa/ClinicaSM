@@ -14,6 +14,31 @@ export const listarMedicosPorIdEspecialidad = async (req: Request, res: Response
     res.status(500).json({ error: error.message });
   }
 };
+export const obtenerMedico = async (req: Request, res: Response) => {
+  try {
+    const id = Number(req.params.id);
+
+    if (isNaN(id)) {
+      res.status(400).json({ error: 'ID inválido' });
+      return;
+    }
+
+    const medico = await MedicoService.obtenerMedico(id);
+
+    if (!medico) {
+      res.status(404).json({ error: 'Médico no encontrado' });
+      return;
+    }
+     
+    // Excluir contraseña antes de responder
+    const { contraseña, ...medicoSeguro } = medico;
+    res.status(200).json(medicoSeguro);
+
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
 export const registrarMedico = async (req: Request, res: Response) => {
   try {
     await MedicoService.registrarMedico(req.body);
