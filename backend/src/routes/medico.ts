@@ -1,13 +1,13 @@
 import { Router } from "express";
+import { registrarMedico, loginMedico } from '../controllers/medico.controller';
 
 const router = Router();
 
 //Ruta de Prueba
-router.get("/ola", (_req, res) => {
-  res.json({ message: "Hola desde la ruta de medico" });
+router.get('/', (req, res) => {
+  res.send('Ruta de médicos funcionando correctamente');
 });
-router.get("/", (_req, res) => {
-  res.json({ message: "Ho de medico" });
-});
+router.post('/registrar', registrarMedico);
+router.post('/login', loginMedico);
 
 export default router;

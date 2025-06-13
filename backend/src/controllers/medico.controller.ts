@@ -14,3 +14,28 @@ export const listarMedicosPorIdEspecialidad = async (req: Request, res: Response
     res.status(500).json({ error: error.message });
   }
 };
+export const registrarMedico = async (req: Request, res: Response) => {
+  try {
+    await MedicoService.registrarMedico(req.body);
+    res.status(201).json({ message: 'Médico registrado correctamente' });
+  } catch (error: any) {
+    res.status(400).json({ error: error.message });
+  }
+};
+export const loginMedico = async (req: Request, res: Response) => {
+  try {
+    const { correo, password } = req.body;
+    const medico = await MedicoService.loginMedico(correo, password);
+
+    if (!medico) {
+      res.status(401).json({ error: 'Credenciales incorrectas' });
+      return;
+    }
+
+    // Se retorna la información sin la contraseña
+    const { contraseña, ...medicoSeguro } = medico;
+    res.status(200).json({ message: 'Inicio de sesión exitoso', medico: medicoSeguro });
+  } catch (error: any) {
+    res.status(400).json({ error: error.message });
+  }
+};
