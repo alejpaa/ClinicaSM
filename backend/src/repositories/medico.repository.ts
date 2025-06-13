@@ -36,7 +36,11 @@ export class MedicoRepository {
   }
   static async buscarPorId(id_medico: number): Promise<Medico | null> {
     const [rows] = await pool.execute(
-      `SELECT * FROM Medico WHERE id_medico = ?`,
+      `SELECT * 
+        FROM Medico 
+        INNER JOIN Departamento ON Medico.id_departamento = Departamento.id_departamento 
+        INNER JOIN Especialidad ON Medico.especialidad = Especialidad.id_especialidad 
+        WHERE Medico.id_medico = ?`,
       [id_medico]
     );
 
