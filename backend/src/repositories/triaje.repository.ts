@@ -1,5 +1,5 @@
 import pool from '../config/database';
-import { Triaje } from '../models/triaje';
+import { Triaje_upsert } from '../models/Triaje_upsert';
 
 export class TriajeRepository {
   /**
@@ -9,7 +9,8 @@ export class TriajeRepository {
    * @param datos - Objeto con la información clínica del triaje
    * @returns id_triaje generado o actualizado
    */
-  static async guardarOActualizarTriaje(datos: Triaje): Promise<number> {
+
+  static async guardarOActualizarTriaje(datos: Triaje_upsert): Promise<number> {
     const {
       id_admision,
       peso,

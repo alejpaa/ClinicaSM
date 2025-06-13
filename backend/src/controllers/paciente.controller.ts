@@ -28,3 +28,21 @@ export const loginPaciente = async (req: Request, res: Response) => {
     res.status(400).json({ error: error.message });
   }
 };
+export const listarPacientesPorMedico = async (req: Request, res: Response) => {
+  try {
+    const id_medico = Number(req.params.id);
+
+    if (isNaN(id_medico)) {
+      res.status(400).json({ error: 'ID de médico inválido' });
+      return;
+    }
+
+    const pacientes = await PacienteService.listarPacientesPorMedico(id_medico);
+
+    const pacientesSeguros = pacientes.map(({ contraseña, ...resto }) => resto);
+
+    res.status(200).json(pacientesSeguros);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+};

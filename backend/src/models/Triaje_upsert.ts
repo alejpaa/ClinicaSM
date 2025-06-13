@@ -1,4 +1,4 @@
-export interface Triaje {
+export interface Triaje_upsert {
   id_admision: number;
   peso: number;
   temperatura: number;

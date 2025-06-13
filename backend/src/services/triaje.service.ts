@@ -1,11 +1,12 @@
-import { Triaje } from '../models/triaje';
+import { Triaje_upsert } from '../models/Triaje_upsert';
 import { TriajeRepository } from '../repositories/triaje.repository';
 
 export class TriajeService {
   /**
    * Valida y procesa el triaje clínico
    */
-  static async procesarTriaje(datos: Triaje): Promise<number> {
+
+  static async procesarTriaje(datos: Triaje_upsert): Promise<number> {
     const {
       temperatura,
       peso,

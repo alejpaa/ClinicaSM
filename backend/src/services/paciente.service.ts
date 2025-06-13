@@ -16,6 +16,8 @@ export class PacienteService {
     return passwordValida ? paciente : null;
   }
 
-
+  static async listarPacientesPorMedico(id_medico: number): Promise<Paciente[]> {
+    return await PacienteRepository.listarPorMedico(id_medico);
+  }
   
 }
