@@ -32,22 +32,39 @@ const Triaje = () => {
       ) : pacientesPendientes.length === 0 ? (
         <p className="text-gray-600">No hay pacientes pendientes de triaje.</p>
       ) : (
-        <ul className="space-y-3">
-          {pacientesPendientes.map((p) => (
-            <li key={p.id_admision} className="flex justify-between items-center p-4 border rounded-lg">
-              <div>
-                <p className="font-medium text-gray-800">{p.nombre} {p.apellido}</p>
-                <p className="text-sm text-gray-500">Admisión #{p.id_admision}</p>
-              </div>
-              <button
-                onClick={() => navigate(`/medico/${id}/triaje/registrar/${p.id_admision}`)}
-                className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-              >
-                Seleccionar
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-blue-100">
+            <thead>
+              <tr className="bg-blue-50 text-blue-800 text-sm">
+                <th className="px-4 py-2 text-left">Nombre</th>
+                <th className="px-4 py-2 text-left">Apellido</th>
+                <th className="px-4 py-2 text-left">Código Admisión</th>
+                <th className="px-4 py-2"></th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-blue-50">
+              {pacientesPendientes.map((p, idx) => (
+                <tr key={p.id_admision || `${p.dni || p.numero_documento || 'pac'}-${idx}` } className="hover:bg-blue-50">
+                  <td className="px-4 py-2">{p.nombre}</td>
+                  <td className="px-4 py-2">{p.apellido || p.apellido_paterno || ''}</td>
+                  <td className="px-4 py-2">#{p.id_admision}</td>
+                  <td className="px-4 py-2 text-right">
+                    <button
+                        onClick={() =>
+                      navigate(`/medico/${id}/triaje/registrar/${p.id_admision}`, {
+                        state: { paciente: p } 
+                      })
+                    }
+                      className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+                    >
+                      Registrar Triaje
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

@@ -5,19 +5,25 @@ export class TriajeService {
   /**
    * Valida y procesa el triaje clínico
    */
-
   static async procesarTriaje(datos: Triaje_upsert): Promise<number> {
     const {
+      id_admision,
+      talla,
       temperatura,
       peso,
       frecuencia_cardiaca,
       frecuencia_respiratoria,
       saturacion_oxigeno,
-      presion_arterial
+      presion_arterial,
+      id_grupo_sanguineo
     } = datos;
 
-    // Validaciones clínicas mínimas
-    if (temperatura < 20 || temperatura > 50)  {
+    // Validaciones clínicas
+    if (talla < 30 || talla > 300) {
+      throw new Error('La talla debe estar entre 30 cm y 300 cm.');
+    }
+
+    if (temperatura < 20 || temperatura > 50) {
       throw new Error('La temperatura debe estar entre 20°C y 50°C.');
     }
 
@@ -34,8 +40,10 @@ export class TriajeService {
     }
 
     if (saturacion_oxigeno < 50 || saturacion_oxigeno > 100) {
-      throw new Error('La saturación de oxígeno debe ser al menos 50%.');
+      throw new Error('La saturación de oxígeno debe estar entre 50% y 100%.');
     }
+
+
 
     return await TriajeRepository.guardarOActualizarTriaje(datos);
   }

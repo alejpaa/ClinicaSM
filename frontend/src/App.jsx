@@ -5,8 +5,11 @@ import Nosotros from "./components/home_page/Nosotros.jsx"
 
 import Inicio from "./components/medico_inicio/inicio.jsx"
 import Perfil from "./components/medico_inicio/perfil.jsx";
-import CIta from "./components/medico_inicio/cita.jsx" 
+ {/* import CIta from "./components/medico_inicio/cita.jsx" 
+ */}
+
 import Triaje from "./components/medico_inicio/triaje.jsx"
+import PacienteTriaje from "./components/medico_inicio/PacienteTriaje.jsx"
 import Horario from "./components/medico_inicio/horario.jsx"
 
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
@@ -29,6 +32,7 @@ const App = () => {
           <Route path="perfil" element={<Perfil />} />
           {/* <Route path="cita" element={<CIta />} /> */}
           <Route path="triaje" element={<Triaje />} />
+          <Route path="triaje/registrar/:id_admision" element={<PacienteTriaje />} />
           <Route path="horario" element={<Horario />} />
         </Route>
       </Routes>

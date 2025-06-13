@@ -48,16 +48,20 @@ export class PacienteRepository {
     const [rows] = await pool.execute(`SELECT * FROM Paciente`);
     return rows as Paciente[];
   }
-  static async listarPorMedico(id_medico: number): Promise<Paciente[]> {
-    const [rows] = await pool.execute(
-      `SELECT p.*
-         FROM Medico m
-         JOIN Admision a ON a.id_medico = m.id_medico
-         JOIN Citas_atendidas ca ON ca.id_admision = a.id_admision
-         JOIN Paciente p ON p.numero_historia_clinica = a.id_numero_historia_paciente
-        WHERE m.id_medico = ?`,
-      [id_medico]
-    );
-    return rows as Paciente[];
-  }
+  static async listarPorMedico(id_medico: number): Promise<any[]> {
+  const [rows] = await pool.execute(
+    `SELECT 
+        p.*, 
+        a.id_admision
+     FROM Medico m
+     JOIN Admision a ON a.id_medico = m.id_medico
+     JOIN Citas_atendidas ca ON ca.id_admision = a.id_admision
+     JOIN Paciente p ON p.numero_historia_clinica = a.id_numero_historia_paciente
+     WHERE m.id_medico = ? AND a.estado = 'activo'`,
+    [id_medico]
+  );
+  return rows as any[];
+}
+
+  
 }
