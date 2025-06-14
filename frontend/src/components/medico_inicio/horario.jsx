@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 
 const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 
@@ -20,7 +20,8 @@ const obtenerFechasDeSemana = (semanaOffset) => {
 };
 
 const Horario = () => {
-  const { id } = useParams();
+  const { id } = useParams(); // ID del médico
+  const navigate = useNavigate();
   const [turnos, setTurnos] = useState([]);
   const [semanaActual, setSemanaActual] = useState(0);
 
@@ -44,6 +45,10 @@ const Horario = () => {
     acc[dia] = turnos.filter((t) => t.dia === dia);
     return acc;
   }, {});
+
+  const irASubturnos = (idTurno) => {
+    navigate(`/inicio_medico/${id}/horario/${idTurno}`);
+  };
 
   return (
     <div className="mt-8 px-6 py-8 bg-white rounded-2xl shadow-xl">
@@ -85,9 +90,14 @@ const Horario = () => {
               <p className="text-sm italic">{fechasSemana[index]}</p>
 
               {hayTurnos ? (
-                <ul className="mt-3 space-y-1 text-sm">
-                  {turnosDelDia.map((t, idx) => (
-                    <li key={idx}>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {turnosDelDia.map((t) => (
+                    <li
+                      key={t.id_turno}
+                      onClick={() => irASubturnos(t.id_turno)}
+                      className="cursor-pointer hover:underline hover:opacity-90"
+                      title="Ver subturnos"
+                    >
                       ⏰ {t.hora_inicio} - {t.hora_fin}
                       {t.nombre && ` (${t.nombre})`}
                     </li>

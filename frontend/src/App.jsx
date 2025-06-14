@@ -7,13 +7,14 @@ import Inicio from "./components/medico_inicio/inicio.jsx"
 import Perfil from "./components/medico_inicio/perfil.jsx";
  {/* import CIta from "./components/medico_inicio/cita.jsx" 
  */}
+import MedicoLayout from "./components/medico_inicio/MedicoLayout.jsx"
 
 import Triaje from "./components/medico_inicio/triaje.jsx"
 import PacienteTriaje from "./components/medico_inicio/PacienteTriaje.jsx"
 import Horario from "./components/medico_inicio/horario.jsx"
+import Turno from "./components/medico_inicio/turno.jsx"; 
 
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
-import MedicoLayout from "./components/medico_inicio/MedicoLayout.jsx"
 
 import  {Inicio_paciente}  from "./components/paciente_incio/Inicio_paciente.jsx"
 import { Informacion_paciente } from "./components/paciente_incio/Informacion-paciente.jsx"
@@ -41,6 +42,7 @@ const App = () => {
           <Route path="triaje" element={<Triaje />} />
           <Route path="triaje/registrar/:id_admision" element={<PacienteTriaje />} />
           <Route path="horario" element={<Horario />} />
+          <Route path="horario/:id_turno" element={<Turno />} />
         </Route>
         <Route path="/inicio_paciente/:numero_historia_clinica" element={<Inicio_paciente/>}>
               <Route index element={<Pantalla_inicial/>}/>
