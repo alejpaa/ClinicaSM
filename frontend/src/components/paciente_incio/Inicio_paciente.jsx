@@ -4,28 +4,32 @@ import { FaUser } from 'react-icons/fa';
 import imagen from '../../assets/logo_clinica.png';
 import { MdLocalHospital } from 'react-icons/md';
 import { Informacion_paciente } from "./Informacion-paciente";
+import { Outlet, useNavigate } from "react-router-dom";
 
 
 export const Inicio_paciente = ({paciente})=>{
+
+    const navigate = useNavigate();
+
     return(
         <div className="inicio">
             <section className="dashboard">
                 <div className="top-dashboard">
                     <p className="bienvenido">Bienvenido</p>
                     <p className="bienvenido">{paciente}</p>
-                    <button className="boton-mi-info">
+                    <button className="boton-mi-info" onClick={() => navigate("mi_informacion")}>
                     <FaUser style={{ marginRight: '8px' }} />
                     Mi información
                     </button>
-                    <button className="boton-mi-info">
-                    <MdLocalHospital style={{ marginRight: '8px' }} />
+                    <button className="boton-mi-info" onClick={() => navigate("mis_doctores")}>
+                    <MdLocalHospital style={{ marginRight: '8px' }}/>
                     Mis doctores
                     </button>
                     <hr className="separador"></hr>
                 </div>
                 
-                <button className="boton-generico">Historial de citas</button>
-                <button className="boton-generico">Citas programadas</button>
+                <button className="boton-generico" onClick={() => navigate("historial_citas")} >Historial de citas</button>
+                <button className="boton-generico" onClick={() => navigate("citas_programadas")}>Citas programadas</button>
                 <button className="boton-generico">Opcion 3</button>
                 <button className="boton-generico">Opcion 4</button>
             </section>
@@ -41,7 +45,7 @@ export const Inicio_paciente = ({paciente})=>{
                     
                 </div>
                 <div className="informacion_principal">
-                    <Informacion_paciente/>
+                    <Outlet /> {/* ✅ aquí cambian los componentes dinámicamente */}
                 </div>
             </section>
         </div>

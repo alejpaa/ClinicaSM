@@ -46,3 +46,27 @@ export const listarPacientesPorMedico = async (req: Request, res: Response) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+export const mostrarPacientePorID = async (req: Request, res: Response) => {
+  try {
+    const idPaciente = Number(req.params.numero_historia_clinica);
+
+    if (isNaN(idPaciente)) {
+      res.status(400).json({ error: 'ID de paciente inválido, no es un numero valido' });
+      return;
+    }
+
+    const paciente = await PacienteService.listarIndoPaciente(idPaciente);
+
+    if (!paciente) {
+      res.status(404).json({ error: 'Paciente no encontrado' });
+      return;
+    }
+
+    // enviamos datos sin la contraseña
+    const { contraseña, ...pacienteSeguro } = paciente;
+    res.status(200).json(pacienteSeguro);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+}

@@ -4,9 +4,13 @@ import { FaFacebookF } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc'
 import { Input } from './Input';
 import { useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+
 
 const Login =() =>{
 
+    const navigate = useNavigate();
     const emailRef = useRef();
     const contraseñaRef = useRef();
 
@@ -39,6 +43,10 @@ const Login =() =>{
             if(response.ok) {
                 alert("Inicio de sesión exitoso.");
                 console.log(data); 
+
+                // Guardamos al paciente en localStorage
+                localStorage.setItem("id_paciente",  data.paciente.numero_historia_clinica.toString());
+                navigate(`/inicio_paciente/${data.paciente.numero_historia_clinica}`);
             } else {
                 alert("Error en el login: " + data.error);
             }

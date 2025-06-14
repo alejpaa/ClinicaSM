@@ -15,6 +15,13 @@ import Horario from "./components/medico_inicio/horario.jsx"
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 import MedicoLayout from "./components/medico_inicio/MedicoLayout.jsx"
 
+import  {Inicio_paciente}  from "./components/paciente_incio/Inicio_paciente.jsx"
+import { Informacion_paciente } from "./components/paciente_incio/Informacion-paciente.jsx"
+import { Pantalla_inicial } from "./components/paciente_incio/Pantalla_inicial.jsx"
+import { MisDoctoresPaciente } from "./components/paciente_incio/MisDoctoresPaciente.jsx"
+import { HistorialDeCitas } from "./components/paciente_incio/HistorialDeCitas.jsx"
+import { CitasProgramadas } from "./components/paciente_incio/CitasProgramadas.jsx"
+
 const App = () => {
   return (
     <Router>
@@ -35,6 +42,15 @@ const App = () => {
           <Route path="triaje/registrar/:id_admision" element={<PacienteTriaje />} />
           <Route path="horario" element={<Horario />} />
         </Route>
+        <Route path="/inicio_paciente/:numero_historia_clinica" element={<Inicio_paciente/>}>
+              <Route index element={<Pantalla_inicial/>}/>
+              <Route path="mi_informacion" element={<Informacion_paciente/>}/>
+              <Route path="mis_doctores" element={<MisDoctoresPaciente/>}/>
+              <Route path="historial_citas" element={<HistorialDeCitas/>}/>
+              <Route path="citas_programadas" element={<CitasProgramadas/>}/>
+              {/* Puedes agregar más rutas anidadas aquí si es necesario */}
+        </Route>
+      
       </Routes>
     </Router>
   )

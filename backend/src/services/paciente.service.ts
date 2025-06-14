@@ -19,5 +19,9 @@ export class PacienteService {
   static async listarPacientesPorMedico(id_medico: number): Promise<Paciente[]> {
     return await PacienteRepository.listarPorMedico(id_medico);
   }
+
+  static async listarIndoPaciente(idPaciente : number): Promise<Paciente | null> {
+    return await PacienteRepository.buscarPacientePorId(idPaciente);
+  }
   
 }

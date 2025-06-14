@@ -62,6 +62,15 @@ export class PacienteRepository {
   );
   return rows as any[];
 }
+ static buscarPacientePorId = async (id: number): Promise<Paciente | null> => {
+  const [rows] = await pool.execute(
+    `CALL obtenerPacientePorNumHistorial(?);`,
+    [id]
+  );
+  if (Array.isArray(rows) && rows.length > 0) {
+    return rows[0] as Paciente;
+  }
+  return null;
+}
 
-  
 }
