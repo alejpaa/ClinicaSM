@@ -70,3 +70,46 @@ export const mostrarPacientePorID = async (req: Request, res: Response) => {
     res.status(500).json({ error: error.message });
   }
 }
+export const mostrarHistorialCitas = async (req: Request, res: Response) => {
+  try {
+    const numero_historia_clinica = Number(req.params.numero_historia_clinica);
+
+    if (isNaN(numero_historia_clinica)) {
+      res.status(400).json({ error: 'Número de historia clínica inválido, no es un numero valido' });
+      return;
+    }
+
+    const historialCitas = await PacienteService.listarHistorialCitas(numero_historia_clinica);
+
+    if (!historialCitas || historialCitas.length === 0) {
+      res.status(404).json({ error: 'No se encontraron citas para este paciente' });
+      return;
+    }
+
+    res.status(200).json(historialCitas);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+}
+
+export const mostrarCitasPendientes = async (req: Request, res: Response) => {
+  try {
+    const numero_historia_clinica = Number(req.params.numero_historia_clinica);
+
+    if (isNaN(numero_historia_clinica)) {
+      res.status(400).json({ error: 'Número de historia clínica inválido, no es un numero valido' });
+      return;
+    }
+
+    const citasPendientes = await PacienteService.listarCitasPendientes(numero_historia_clinica);
+
+    if (!citasPendientes || citasPendientes.length === 0) {
+      res.status(404).json({ error: 'No se encontraron citas pendientes para este paciente' });
+      return;
+    }
+
+    res.status(200).json(citasPendientes);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+}

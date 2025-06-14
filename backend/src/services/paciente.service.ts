@@ -23,5 +23,13 @@ export class PacienteService {
   static async listarIndoPaciente(idPaciente : number): Promise<Paciente | null> {
     return await PacienteRepository.buscarPacientePorId(idPaciente);
   }
+
+  static async listarHistorialCitas(numero_historia_clinica: number): Promise<any[]> {
+    return await PacienteRepository.obtenerHistorialCitas(numero_historia_clinica);
+  }
+
+  static async listarCitasPendientes(numero_historia_clinica: number): Promise<any[]> {
+    return await PacienteRepository.obtenerCitasProgramadas(numero_historia_clinica);
+  }
   
 }
