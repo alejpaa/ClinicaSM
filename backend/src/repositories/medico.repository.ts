@@ -3,7 +3,7 @@ import { Medico } from '../models/medico';
 
 export class MedicoRepository {
   // Método para crear un médico en la base de datos
-  static async crear(medico: Medico): Promise<void> {
+  static async registrarMedico(medico: Medico): Promise<void> {
     const {
       nombre,
       apellido,

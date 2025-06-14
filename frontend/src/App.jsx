@@ -34,7 +34,7 @@ const App = () => {
         {/* Puedes agregar más rutas aquí según sea necesario */}
 
         {/* Rutas anidadas del médico */}
-        <Route path="/medico/:id" element={<MedicoLayout />}>
+        <Route path="/inicio_medico/:id" element={<MedicoLayout />}>
           <Route index element={<Inicio />} />
           <Route path="perfil" element={<Perfil />} />
           {/* <Route path="cita" element={<CIta />} /> */}

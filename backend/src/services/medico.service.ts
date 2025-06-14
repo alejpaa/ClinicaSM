@@ -29,7 +29,7 @@ export class MedicoService {
     const hashedPassword = await bcrypt.hash(medico.contraseña, 10);
     medico.contraseña = hashedPassword;
 
-    await MedicoRepository.crear(medico);
+    await MedicoRepository.registrarMedico(medico);
   }
   static async obtenerMedicosPorIdEspecialidad(idEspecialidad: number) {
     return await MedicoRepository.buscarPorIdEspecialidad(idEspecialidad);
