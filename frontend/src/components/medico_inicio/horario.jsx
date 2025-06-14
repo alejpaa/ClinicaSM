@@ -1,82 +1,104 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { useParams } from "react-router-dom";
 
-const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
+const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 
-// Simulamos horarios semanales: true = trabaja, false = libre
-const horariosPorSemana = [
-  [true, true, true, true, true], // Semana 1
-  [true, false, true, false, true], // Semana 2
-  [false, false, false, false, false], // Semana 3 (vacaciones)
-];
+const obtenerFechasDeSemana = (semanaOffset) => {
+  const hoy = new Date();
+  const diaActual = hoy.getDay();
+  const lunes = new Date(hoy);
+  lunes.setDate(hoy.getDate() - ((diaActual + 6) % 7) + semanaOffset * 7);
+
+  return diasSemana.map((_, i) => {
+    const fecha = new Date(lunes);
+    fecha.setDate(lunes.getDate() + i);
+    const dia = fecha.getDate();
+    const mes = fecha.toLocaleString("default", { month: "long" });
+    return `${dia} de ${mes}`;
+  });
+};
 
 const Horario = () => {
+  const { id } = useParams();
+  const [turnos, setTurnos] = useState([]);
   const [semanaActual, setSemanaActual] = useState(0);
 
-  const avanzarSemana = () => {
-    setSemanaActual((prev) => (prev + 1) % horariosPorSemana.length);
-  };
+  useEffect(() => {
+    const obtenerTurnos = async () => {
+      try {
+        const res = await axios.get(`http://localhost:4000/turno/${id}`);
+        setTurnos(res.data);
+      } catch (error) {
+        console.error("Error al cargar los turnos:", error);
+      }
+    };
 
-  const retrocederSemana = () => {
-    setSemanaActual((prev) => (prev - 1 + horariosPorSemana.length) % horariosPorSemana.length);
-  };
+    obtenerTurnos();
+  }, [id]);
 
-  const horarioSemana = horariosPorSemana[semanaActual];
+  const fechasSemana = obtenerFechasDeSemana(semanaActual);
+  const rangoSemana = `${fechasSemana[0]} - ${fechasSemana[fechasSemana.length - 1]}`;
 
-  // Función para obtener la fecha base de la semana actual
-  const obtenerFechasSemana = () => {
-    const hoy = new Date();
-    const diaSemana = hoy.getDay();
-    const lunes = new Date(hoy);
-    lunes.setDate(hoy.getDate() - ((diaSemana + 6) % 7) + semanaActual * 7);
-    
-    return diasSemana.map((_, i) => {
-      const fecha = new Date(lunes);
-      fecha.setDate(lunes.getDate() + i);
-      const dia = fecha.getDate();
-      const mes = fecha.toLocaleString("default", { month: "long" });
-      return `${dia} de ${mes}`;
-    });
-  };
-
-  const fechasSemana = obtenerFechasSemana();
+  const turnosPorDia = diasSemana.reduce((acc, dia) => {
+    acc[dia] = turnos.filter((t) => t.dia === dia);
+    return acc;
+  }, {});
 
   return (
-    <div className="mt-6 p-6 bg-white rounded-xl shadow-md">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-bold text-blue-800">Horario Semanal</h2>
-        <div className="space-x-2">
+    <div className="mt-8 px-6 py-8 bg-white rounded-2xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6">
+        <div>
+          <h2 className="text-3xl font-bold text-blue-800">Horario Semanal</h2>
+          <p className="text-md text-gray-600 mt-1 font-medium">{rangoSemana}</p>
+        </div>
+
+        <div className="flex gap-2 mt-4 sm:mt-0">
           <button
-            onClick={retrocederSemana}
-            className="bg-gray-300 px-3 py-1 rounded hover:bg-gray-400"
+            onClick={() => setSemanaActual((prev) => (prev - 1 + 4) % 4)}
+            className="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg transition"
           >
             ← Semana anterior
           </button>
           <button
-            onClick={avanzarSemana}
-            className="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700"
+            onClick={() => setSemanaActual((prev) => (prev + 1) % 4)}
+            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition"
           >
             Siguiente semana →
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {diasSemana.map((dia, index) => (
-          <div
-            key={dia}
-            className={`p-4 rounded-xl shadow text-white ${
-              horarioSemana[index] ? "bg-green-500" : "bg-gray-400"
-            }`}
-          >
-            <h3 className="text-lg font-semibold">{dia}</h3>
-            <p className="text-sm italic">{fechasSemana[index]}</p>
-            {horarioSemana[index] ? (
-              <p>Horario: 08:00 - 16:00</p>
-            ) : (
-              <p>Día libre</p>
-            )}
-          </div>
-        ))}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {diasSemana.map((dia, index) => {
+          const turnosDelDia = turnosPorDia[dia] || [];
+          const hayTurnos = turnosDelDia.length > 0;
+
+          return (
+            <div
+              key={dia}
+              className={`p-5 rounded-xl shadow-md text-white min-h-[160px] transition ${
+                hayTurnos ? "bg-green-500" : "bg-gray-400"
+              }`}
+            >
+              <h3 className="text-lg font-semibold">{dia}</h3>
+              <p className="text-sm italic">{fechasSemana[index]}</p>
+
+              {hayTurnos ? (
+                <ul className="mt-3 space-y-1 text-sm">
+                  {turnosDelDia.map((t, idx) => (
+                    <li key={idx}>
+                      ⏰ {t.hora_inicio} - {t.hora_fin}
+                      {t.nombre && ` (${t.nombre})`}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-sm">Día libre</p>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -1,8 +1,16 @@
 import React from "react";
 import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 
-const HeaderMedico = ({ nombreMedico, onLogout }) => {
+const HeaderMedico = ({ nombreMedico }) => {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate("/");
+  };
+
   const fecha = new Date().toLocaleDateString("es-ES", {
     weekday: "long",
     year: "numeric",
@@ -15,20 +23,20 @@ const HeaderMedico = ({ nombreMedico, onLogout }) => {
       <div className="container mx-auto flex justify-between items-center">
         {/* Logo y título */}
         <div className="flex items-center gap-4">
-          <div className="w-10 h-10 rounded-full bg-white" /> {/* Aquí iría un logo real */}
+          <div className="w-10 h-10 rounded-full bg-white" /> {/* Logo de ejemplo */}
           <div>
             <h1 className="text-white text-xl font-semibold">Clínica San Marcos</h1>
             <p className="text-blue-200 text-sm">{fecha}</p>
           </div>
         </div>
 
-        {/* Datos del médico y botón logout */}
+        {/* Nombre del médico y botón logout */}
         <div className="flex items-center gap-4">
           <span className="text-white font-medium">{nombreMedico}</span>
           <Button
             variant="outline"
             className="flex items-center gap-2 text-white hover:text-blue-900 hover:bg-blue-200 transition"
-            onClick={onLogout}
+            onClick={handleLogout}
           >
             <LogOut className="w-4 h-4" />
             Cerrar sesión
