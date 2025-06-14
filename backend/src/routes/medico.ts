@@ -4,9 +4,8 @@ import { registrarMedico, loginMedico, obtenerMedico} from '../controllers/medic
 const router = Router();
 
 //Ruta de Prueba 
-router.get('/', (req, res) => {
-  res.send('Ruta de médicos funcionando correctamente');
-});
+
+router.post('/login', loginMedico);
 router.post('/registrar', registrarMedico);
 
 router.get('/:id', async (req, res) => {
