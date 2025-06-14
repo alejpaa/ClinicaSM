@@ -31,5 +31,23 @@ export class PacienteService {
   static async listarCitasPendientes(numero_historia_clinica: number): Promise<any[]> {
     return await PacienteRepository.obtenerCitasProgramadas(numero_historia_clinica);
   }
+  static async listarPacientes(): Promise<Paciente[]> {
+    return await PacienteRepository.listar();
+  }
+  static async obtenerPacienteAsignadoASubturno(id_sub_turno: number): Promise<{ nombre: string, apellido_paterno: string, apellido_materno: string } | null> {
+    const paciente = await PacienteRepository.obtenerPacientesubturno(id_sub_turno);
+
+    if (!paciente) return null;
+
+    const datos = {
+      nombre: paciente.nombre,
+      apellido_paterno: paciente.apellido_paterno,
+      apellido_materno: paciente.apellido_materno
+    };
+
+    return datos;
+  }
+
+
   
 }

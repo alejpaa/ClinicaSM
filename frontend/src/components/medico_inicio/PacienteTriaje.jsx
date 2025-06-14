@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { FaHeartbeat, FaArrowLeft } from "react-icons/fa";
 
 const PacienteTriaje = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const { paciente } = location.state || {};
   const { id_admision } = useParams();
 
@@ -43,16 +45,18 @@ const PacienteTriaje = () => {
     e.preventDefault();
     try {
       const payload = {
-            id_admision: Number(formulario.id_admision),
-            talla: Number(formulario.talla),
-            peso: Number(formulario.peso),
-            temperatura: Number(formulario.temperatura),
-            presion_arterial: formulario.presionArterial, 
-            frecuencia_cardiaca: Number(formulario.ritmoCardiaco),
-            frecuencia_respiratoria: Number(formulario.frecuenciaRespiratoria),
-            saturacion_oxigeno: Number(formulario.saturacion),
-            id_grupo_sanguineo: formulario.id_grupo_sanguineo ? Number(formulario.id_grupo_sanguineo) : null
-            };
+        id_admision: Number(formulario.id_admision),
+        talla: Number(formulario.talla),
+        peso: Number(formulario.peso),
+        temperatura: Number(formulario.temperatura),
+        presion_arterial: formulario.presionArterial,
+        frecuencia_cardiaca: Number(formulario.ritmoCardiaco),
+        frecuencia_respiratoria: Number(formulario.frecuenciaRespiratoria),
+        saturacion_oxigeno: Number(formulario.saturacion),
+        id_grupo_sanguineo: formulario.id_grupo_sanguineo
+          ? Number(formulario.id_grupo_sanguineo)
+          : null
+      };
 
       const res = await axios.post("http://localhost:4000/triaje/registrar", payload);
       alert("Triaje registrado con ID: " + res.data.id_triaje);
@@ -67,18 +71,26 @@ const PacienteTriaje = () => {
     : "";
 
   return (
-    <div className="mt-6 p-6 bg-white rounded-xl shadow-md">
-      <h2 className="text-xl font-bold text-blue-800 mb-4">Formulario de Triaje</h2>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div className="mt-10 px-8 py-10 bg-white rounded-2xl shadow-2xl border border-blue-100">
+
+
+      {/* Título */}
+      <div className="flex items-center gap-3 mb-8">
+        <FaHeartbeat className="text-red-500 text-3xl" />
+        <h2 className="text-3xl font-extrabold text-blue-800">Formulario de Triaje</h2>
+      </div>
+
+      {/* Formulario */}
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {/* Documento */}
           <div>
-            <label className="block text-gray-700">Tipo de Documento</label>
+            <label className="block text-gray-700 font-medium mb-1">Tipo de Documento</label>
             <select
               name="tipoDocumento"
               value={formulario.tipoDocumento}
               onChange={handleChange}
-              className="w-full p-2 border rounded"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2 shadow-sm"
             >
               <option value="DNI">DNI</option>
               <option value="Pasaporte">Pasaporte</option>
@@ -86,32 +98,32 @@ const PacienteTriaje = () => {
           </div>
 
           <div>
-            <label className="block text-gray-700">Número de Documento</label>
+            <label className="block text-gray-700 font-medium mb-1">Número de Documento</label>
             <input
               type="text"
               name="numeroDocumento"
               value={formulario.numeroDocumento}
               disabled
-              className="w-full p-2 border rounded bg-gray-100 cursor-not-allowed"
+              className="w-full border border-gray-200 bg-gray-100 text-gray-600 rounded-lg px-4 py-2 shadow-sm cursor-not-allowed"
             />
           </div>
 
           {/* Grupo Sanguíneo */}
           <div>
-            <label className="block text-gray-700">Grupo Sanguíneo</label>
+            <label className="block text-gray-700 font-medium mb-1">Grupo Sanguíneo</label>
             {paciente?.id_grupo_sanguineo ? (
               <input
                 type="text"
                 disabled
                 value={nombreGrupoSanguineo || "Asignado"}
-                className="w-full p-2 border rounded bg-gray-100 cursor-not-allowed"
+                className="w-full border border-gray-200 bg-gray-100 text-gray-600 rounded-lg px-4 py-2 shadow-sm cursor-not-allowed"
               />
             ) : (
               <select
                 name="id_grupo_sanguineo"
                 value={formulario.id_grupo_sanguineo}
                 onChange={handleChange}
-                className="w-full p-2 border rounded"
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 shadow-sm"
                 required
               >
                 <option value="">Seleccione grupo sanguíneo</option>
@@ -125,92 +137,39 @@ const PacienteTriaje = () => {
           </div>
 
           {/* Datos clínicos */}
-          <div>
-            <label className="block text-gray-700">Talla (cm)</label>
-            <input
-              type="number"
-              name="talla"
-              value={formulario.talla}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-              required
-            />
-          </div>
-          <div>
-            <label className="block text-gray-700">Peso (kg)</label>
-            <input
-              type="number"
-              name="peso"
-              value={formulario.peso}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-              required
-            />
-          </div>
-          <div>
-            <label className="block text-gray-700">Temperatura (°C)</label>
-            <input
-              type="number"
-              step="0.1"
-              name="temperatura"
-              value={formulario.temperatura}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-              required
-            />
-          </div>
-          <div>
-            <label className="block text-gray-700">Ritmo Cardíaco (lpm)</label>
-            <input
-              type="number"
-              name="ritmoCardiaco"
-              value={formulario.ritmoCardiaco}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-              required
-            />
-          </div>
-          <div>
-            <label className="block text-gray-700">Frecuencia Respiratoria</label>
-            <input
-              type="number"
-              name="frecuenciaRespiratoria"
-              value={formulario.frecuenciaRespiratoria}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-              required
-            />
-          </div>
-          <div>
-            <label className="block text-gray-700">Presión Arterial</label>
-            <input
-              type="text"
-              name="presionArterial"
-              value={formulario.presionArterial}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-              required
-            />
-          </div>
-          <div>
-            <label className="block text-gray-700">Saturación de Oxígeno (%)</label>
-            <input
-              type="number"
-              name="saturacion"
-              value={formulario.saturacion}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-              required
-            />
-          </div>
+          {[
+            { label: "Talla (cm)", name: "talla" },
+            { label: "Peso (kg)", name: "peso" },
+            { label: "Temperatura (°C)", name: "temperatura", step: "0.1" },
+            { label: "Ritmo Cardíaco (lpm)", name: "ritmoCardiaco" },
+            { label: "Frecuencia Respiratoria", name: "frecuenciaRespiratoria" },
+            { label: "Presión Arterial", name: "presionArterial", type: "text" },
+            { label: "Saturación de Oxígeno (%)", name: "saturacion" }
+          ].map((field, idx) => (
+            <div key={idx}>
+              <label className="block text-gray-700 font-medium mb-1">{field.label}</label>
+              <input
+                type={field.type || "number"}
+                name={field.name}
+                value={formulario[field.name]}
+                onChange={handleChange}
+                step={field.step}
+                required
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 shadow-sm"
+              />
+            </div>
+          ))}
         </div>
 
-        <button
-          type="submit"
-          className="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-        >
-          Registrar Triaje
-        </button>
+        {/* Botón enviar */}
+        <div className="pt-4">
+          <button
+            type="submit"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg shadow-md font-semibold transition"
+          >
+            Registrar Triaje
+          </button>
+        </div>
       </form>
     </div>
   );

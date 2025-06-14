@@ -10,10 +10,8 @@ export const listarSubturnosPorMedicoYTurno = async (req: Request, res: Response
       return;
     }
 
-    const subturnos = await SubturnoService.obtenerSubturnosPorMedicoYTurno(
-      Number(id_medico),
-      Number(id_turno)
-    );
+    const subturnos = await SubturnoService.obtenerSubturnosPorMedicoYTurno(id_medico, id_turno);
+
 
     res.status(200).json(subturnos);
   } catch (error: any) {
