@@ -1,0 +1,56 @@
+/* HistorialDeCitas.css */
+/* Contenedor general para que todo quede centrado dentro de la tarjeta blanca */
+.historial-contenedor {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  
+  background: #ffffff;
+  border-radius: 0.75rem;  
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  width: 100%;
+}
+
+
+.historial-wrapperh2{
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e3a8a;           
+  margin-bottom: 1rem;
+}
+
+/* Tabla */
+.historial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+/* Cabecera */
+.historial-table thead {
+  background: #dbeafe;      /* azul claro #dbeafe (blue-100) */
+  color: #1e3a8a;
+}
+
+.historial-table th,
+.historial-table td {
+  padding: 0.75rem 1rem;
+  border: 1px solid #e5e7eb; /* gris claro (slate-200) */
+  text-align: center;
+}
+
+/* Alternar color de filas */
+.historial-table tbody tr:nth-child(even) {
+  background: #f9fafb;      /* gris muy claro */
+}
+
+/* Estado – colores rápido */
+.estado-finalizado   { color: #15803d; font-weight: 600; } /* green-700 */
+.estado-pendiente    { color: #ca8a04; font-weight: 600; } /* yellow-600 */
+.estado-cancelado    { color: #b91c1c; font-weight: 600; } /* red-700 */
+
+/* Responsive: la tabla puede hacer scroll horizontal si se achica */
+.historial-wrapper table {
+  overflow-x: auto;
+}

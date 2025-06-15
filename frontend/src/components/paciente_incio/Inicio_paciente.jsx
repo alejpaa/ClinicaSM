@@ -18,10 +18,10 @@ export const Inicio_paciente = ({})=>{
     }
 
     useEffect(() => {
-        // Verificar si el paciente está autenticado
+        //verifica si el paciente está autenticado
         const idPaciente = localStorage.getItem("id_paciente");
         if (!idPaciente) {
-            navigate("/"); // Redirigir al login si no hay paciente autenticado
+            navigate("/"); //rdirige al login si no hay paciente autenticado
         }
     }, [ navigate]);
 
