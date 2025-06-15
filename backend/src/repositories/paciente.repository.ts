@@ -87,7 +87,7 @@ static obtenerHistorialCitas = async  (id: number): Promise<any[]> => {
 
 static obtenerCitasProgramadas = async (id : number): Promise<any[]> => {
   const [rows] = await pool.execute(
-    `CALL obtener_paciente_por_id(?);`,
+    `CALL obtener_proximas_citas(?);`,
     [id]
   );
   if (Array.isArray(rows) && rows.length > 0) {
