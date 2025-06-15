@@ -11,11 +11,15 @@ Crea un archivo llamado `.env` en la **raíz del proyecto**. Este archivo contie
 #### 🛠️ Ejemplo de contenido:
 
 ```env
-DB_HOST=localhost
+PORT=4000
+DB_HOST=hostt
+DB_PORT=39103
 DB_USER=root
-DB_PASSWORD=root
-DB_NAME=ejemplo
-PORT=3000
+DB_PASSWORD=pass?
+DB_NAME=ClinicaSM
+JWT_SECRET=clave_super_secreta_para_firmar_jwt
+JWT_EXPIRATION=24h
+NODE_ENV=development
 ```
 
 2. **Instala las dependencias**  
