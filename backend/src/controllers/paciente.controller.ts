@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import {PacienteService} from '../services/paciente.service';
+import { generarJWT } from '../middleware/auth/auth.middleware';
 
 
 export const registrarPaciente = async (req:Request, res:Response) => {
@@ -20,6 +21,18 @@ export const loginPaciente = async (req: Request, res: Response) => {
       res.status(401).json({ error: 'Credenciales incorrectas' });
       return;
     }
+
+    // Generar token JWT
+    const token = generarJWT(paciente.numero_historia_clinica as number, 'paciente', paciente.nombre);
+
+    // Guardar token en una cookie
+    res.cookie('token', token, {
+      httpOnly: true, // No accesible desde JavaScript
+      secure: process.env.NODE_ENV === 'production', // Solo HTTPS en producción
+      signed: true, // Cookie firmada
+      maxAge: 24 * 60 * 60 * 1000, // 1 día en milisegundos
+      sameSite: 'lax' // Protección contra CSRF
+    });
 
     // enviamos datos sin la contraseña
     const { contraseña, ...pacienteSeguro } = paciente;
@@ -135,3 +148,13 @@ export const obtenerPacientesubturno = async (req: Request, res: Response) => {
     res.status(500).json({ error: error.message });
   }
 }
+
+export const cerrarSesionPaciente = (req: Request, res: Response) => {
+  // Limpiar la cookie del token
+  res.clearCookie('token', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    signed: true
+  });
+  res.status(200).json({ message: 'Sesión cerrada correctamente' });
+};

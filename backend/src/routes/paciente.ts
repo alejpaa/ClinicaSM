@@ -1,16 +1,30 @@
 import { Router } from "express";
-import { registrarPaciente,loginPaciente,listarPacientesPorMedico,mostrarPacientePorID, mostrarHistorialCitas,mostrarCitasPendientes,obtenerPacientesubturno } from "../controllers/paciente.controller";
+import { 
+  registrarPaciente, 
+  loginPaciente, 
+  listarPacientesPorMedico, 
+  mostrarPacientePorID, 
+  mostrarHistorialCitas, 
+  mostrarCitasPendientes, 
+  obtenerPacientesubturno,
+  cerrarSesionPaciente
+} from "../controllers/paciente.controller";
+import { verificarAuth, verificarPaciente } from "../middleware/auth/auth.middleware";
+
 const router = Router();
 
-
+// Rutas públicas
 router.post("/registrar", registrarPaciente);
-
 router.post("/login", loginPaciente);
-router.get('/sesion_iniciada/:numero_historia_clinica', mostrarPacientePorID); /*para sacar toda la info del paciente*/
-router.get('/medico/:id', listarPacientesPorMedico);
+router.post("/logout", cerrarSesionPaciente);
 
-router.get('/historial_citas/:numero_historia_clinica', mostrarHistorialCitas);
-router.get('/citas_pendientes/:numero_historia_clinica',mostrarCitasPendientes); /*para sacar toda la info del paciente por su numero de historia clinica*/
-router.get('/subturno/:id_subturno', obtenerPacientesubturno);
+// Rutas protegidas por autenticación
+router.get('/sesion_iniciada/:numero_historia_clinica', verificarAuth, verificarPaciente, mostrarPacientePorID);
+router.get('/historial_citas/:numero_historia_clinica', verificarAuth, verificarPaciente, mostrarHistorialCitas);
+router.get('/citas_pendientes/:numero_historia_clinica', verificarAuth, verificarPaciente, mostrarCitasPendientes);
 
-export default router; 
+// Rutas para médicos que acceden a datos de pacientes
+router.get('/medico/:id', verificarAuth, listarPacientesPorMedico);
+router.get('/subturno/:id_subturno', verificarAuth, obtenerPacientesubturno);
+
+export default router;
