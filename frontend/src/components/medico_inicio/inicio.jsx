@@ -5,11 +5,7 @@ const Inicio = () => {
   const medico = useOutletContext();
 
   useEffect(() => {
-    // Aquí puedes realizar múltiples consultas adicionales si lo necesitas
-    // Por ejemplo, cargar notificaciones, agenda, etc. usando medico.id_medico
-    // Ejemplo:
-    // fetchNotificaciones(medico.id_medico);
-    // fetchAgenda(medico.id_medico);
+
   }, [medico]);
 
   const fecha = new Date().toLocaleDateString("es-ES", {

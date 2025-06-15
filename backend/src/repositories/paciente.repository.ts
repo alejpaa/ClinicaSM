@@ -95,4 +95,23 @@ static obtenerCitasProgramadas = async (id : number): Promise<any[]> => {
   }
   return [];
 }
+  static obtenerPacientesubturno = async (id: number): Promise<Paciente | null> => {
+    const [rows] = await pool.execute(
+      `SELECT 
+          p.*
+      FROM 
+          Paciente p
+      JOIN 
+          Admision a ON p.numero_historia_clinica = a.id_numero_historia_paciente
+      WHERE 
+          a.sub_turno = ? `,
+      [id]
+    );
+
+    if (Array.isArray(rows) && rows.length > 0) {
+      return rows[0] as Paciente;
+    }
+
+    return null;
+  }
 }

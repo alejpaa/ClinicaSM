@@ -112,4 +112,26 @@ export const mostrarCitasPendientes = async (req: Request, res: Response) => {
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
+
+}
+export const obtenerPacientesubturno = async (req: Request, res: Response) => {
+  try {
+    const id_subturno = Number(req.params.id_subturno);
+
+    if (isNaN(id_subturno)) {
+      res.status(400).json({ error: 'ID de subturno inválido, no es un numero valido' });
+      return;
+    }
+
+    const paciente = await PacienteService.obtenerPacienteAsignadoASubturno(id_subturno);
+
+    if (!paciente) {
+      res.status(404).json({ error: 'Paciente no encontrado para este subturno' });
+      return;
+    }
+
+    res.status(200).json(paciente);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
 }

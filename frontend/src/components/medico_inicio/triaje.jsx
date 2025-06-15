@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
+import { FaNotesMedical } from "react-icons/fa";
 
 const Triaje = () => {
-  const { id } = useParams(); // ID del médico
+  const { id } = useParams();
   const navigate = useNavigate();
   const [pacientesPendientes, setPacientesPendientes] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -24,40 +25,54 @@ const Triaje = () => {
   }, [id]);
 
   return (
-    <div className="mt-6 p-6 bg-white rounded-xl shadow-md">
-      <h2 className="text-xl font-bold text-blue-800 mb-4">Pacientes pendientes de Triaje</h2>
+    <div className="mt-10 px-8 py-10 bg-white rounded-2xl shadow-2xl">
+      <div className="flex items-center gap-3 mb-8">
+        <FaNotesMedical className="text-blue-600 text-3xl" />
+        <h2 className="text-3xl font-extrabold text-blue-800">
+          Pacientes pendientes de Triaje
+        </h2>
+      </div>
 
       {cargando ? (
         <p className="text-gray-600">Cargando pacientes...</p>
       ) : pacientesPendientes.length === 0 ? (
-        <p className="text-gray-600">No hay pacientes pendientes de triaje.</p>
+        <p className="text-gray-500 italic">No hay pacientes pendientes de triaje.</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-blue-100">
-            <thead>
-              <tr className="bg-blue-50 text-blue-800 text-sm">
-                <th className="px-4 py-2 text-left">Nombre</th>
-                <th className="px-4 py-2 text-left">Apellido</th>
-                <th className="px-4 py-2 text-left">Código Admisión</th>
-                <th className="px-4 py-2"></th>
+        <div className="overflow-x-auto rounded-xl border border-blue-200 shadow-md">
+          <table className="min-w-full divide-y divide-blue-100 bg-white text-center">
+            <thead className="bg-blue-800 text-white">
+              <tr>
+                <th className="py-3 px-4">Nombre</th>
+                <th className="py-3 px-4">Apellido</th>
+                <th className="py-3 px-4">Admisión</th>
+                <th className="py-3 px-4">Acción</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-blue-50">
+            <tbody className="divide-y divide-gray-100">
               {pacientesPendientes.map((p, idx) => (
-                <tr key={p.id_admision || `${p.dni || p.numero_documento || 'pac'}-${idx}` } className="hover:bg-blue-50">
-                  <td className="px-4 py-2">{p.nombre}</td>
-                  <td className="px-4 py-2">{p.apellido || p.apellido_paterno || ''}</td>
-                  <td className="px-4 py-2">#{p.id_admision}</td>
-                  <td className="px-4 py-2 text-right">
+                <tr
+                  key={p.id_admision || `${p.dni || p.numero_documento || 'pac'}-${idx}`}
+                  className={idx % 2 === 0 ? "bg-white" : "bg-gray-50"}
+                >
+                  <td className="py-3 px-4 text-gray-800 font-medium">{p.nombre}</td>
+                  <td className="py-3 px-4 text-gray-800 font-medium">
+                    {p.apellido || p.apellido_paterno || ""}
+                  </td>
+                  <td className="py-3 px-4">
+                    <span className="inline-block bg-blue-100 text-blue-800 font-medium px-3 py-1 rounded-full text-sm shadow-sm">
+                      #{p.id_admision}
+                    </span>
+                  </td>
+                  <td className="py-3 px-4">
                     <button
-                        onClick={() =>
-                      navigate(`/medico/${id}/triaje/registrar/${p.id_admision}`, {
-                        state: { paciente: p } 
-                      })
-                    }
-                      className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+                      onClick={() =>
+                        navigate(`/inicio_medico/${id}/triaje/registrar/${p.id_admision}`, {
+                          state: { paciente: p }
+                        })
+                      }
+                      className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-md transition"
                     >
-                      Registrar Triaje
+                      Registrar
                     </button>
                   </td>
                 </tr>
