@@ -17,7 +17,6 @@ pids/
 
 # Environment variables
 .env
-.env.*  # por si usas .env.development, .env.production, etc.
 *.sql
 # Dependency directories
 jspm_packages/

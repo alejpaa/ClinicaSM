@@ -35,6 +35,7 @@ const Login = () => {
                     correo: email,
                     password: password,
                 }),
+                credentials: 'include'
             });
 
             const data = await response.json();

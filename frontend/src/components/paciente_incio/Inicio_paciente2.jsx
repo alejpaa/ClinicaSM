@@ -13,7 +13,9 @@ const Inicio_paciente2 = () => {
     useEffect(() => {
         const obtenerNombrePaciente = async () => {
             try {
-                const response = await fetch(`http://localhost:4000/paciente/sesion_iniciada/${idPaciente}`);
+                const response = await fetch(`http://localhost:4000/paciente/sesion_iniciada/${idPaciente}`,{
+                  credentials: 'include'
+                });
                 
                 if (response.ok) {
                     const data = await response.json();

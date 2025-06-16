@@ -11,6 +11,7 @@ const app = express();
 
 // Configurar CORS para permitir cookies
 app.use(cors({
+  origin: true,
   credentials: true
 }));
 app.use(express.json()); 

@@ -11,7 +11,9 @@ const CitasProgramadas = () => {
     useEffect(() => {
         const fetchCitasPendientes = async () => {
             try {
-                const response = await fetch(`http://localhost:4000/paciente/citas_pendientes/${idPaciente}`);
+                const response = await fetch(`http://localhost:4000/paciente/citas_pendientes/${idPaciente}`,{credentials: 'include'}
+                    
+                );
                 if (response.ok) {
                     const citas = await response.json();
                     console.log("Citas pendientes cargadas:", citas); // Debug
@@ -35,7 +37,9 @@ const CitasProgramadas = () => {
     useEffect(() => {
     const fetchEspecialidades = async () => {
         try {
-        const response = await fetch("http://localhost:4000/especialidad/");
+        const response = await fetch("http://localhost:4000/especialidad/",{
+            credentials: 'include'
+        });
         if (response.ok) {
             const data = await response.json();
             setEspecialidades(data);
