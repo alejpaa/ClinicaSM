@@ -82,3 +82,17 @@
     color: #1E40AF; 
     box-shadow: 0 0 10px rgba(30, 64, 175, 0.4); 
 }
+.selector:disabled {
+  background-color: #f3f4f6;  /* gris claro */
+  color: #6b7280;             /* texto gris medio */
+  border: 1px solid #d1d5db;  /* borde suave */
+
+  opacity: 1;                 /* evita que se vean muy pálidos */
+}
+
+.input:disabled {
+  background-color: #f3f4f6;  /* gris claro */
+  color: #6b7280;             /* texto gris medio */
+  border: 1px solid #d1d5db;  /* borde suave */
+  opacity: 1;  
+}
