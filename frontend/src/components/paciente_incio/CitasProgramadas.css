@@ -1,0 +1,19 @@
+.contenedor-general{
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+}
+.contenedor-citas-programadas {
+  display: flex;
+  flex-direction: column;
+  gap : 30px;
+}
+.contendor-informacion{
+  width: 60%;
+}
+.contenedor-filtros{
+  width: 40%;
+  background-color: white;
+  border-radius: 20px;
+  margin-top: 50px;
+}

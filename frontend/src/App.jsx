@@ -22,7 +22,7 @@ import { Pantalla_inicial } from "./components/paciente_incio/Pantalla_inicial.j
 import { MisDoctoresPaciente } from "./components/paciente_incio/MisDoctoresPaciente.jsx"
 import { HistorialDeCitas } from "./components/paciente_incio/HistorialDeCitas.jsx"
 import CitasProgramadas  from "./components/paciente_incio/CitasProgramadas.jsx"
-import ProximasCitasCard from "./components/paciente_incio/CartillaCitaPaciente.jsx"
+
 
 
 const App = () => {
@@ -51,7 +51,7 @@ const App = () => {
               <Route path="mi_informacion" element={<Informacion_paciente/>}/>
               <Route path="mis_doctores" element={<MisDoctoresPaciente/>}/>
               <Route path="historial_citas" element={<HistorialDeCitas/>}/>
-              <Route path="citas_programadas" element={<CitasProgramadas/>}/>
+              <Route path="citas_programadas" element={<CitasProgramadas/>}/>{/*estaba : CitasProgramadas */}
         
               {/* Puedes agregar más rutas anidadas aquí si es necesario */}
         </Route>
