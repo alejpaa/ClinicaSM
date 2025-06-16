@@ -100,16 +100,16 @@ const Registro = ()=>{
                     <h3 className="subtituloo">Ingresa tus datos personales para crear una cuenta</h3>
                     <div className="identificacion">
                         <Selector label={"Documento"} options={['DNI']} name = "tipo_documento"  />
-                        <Input label={"Numero de Documento"} name = "num_documento" ref={numero_documentoRef}/>
+                        <Input label={"Numero de Documento"} name = "num_documento" refInput={numero_documentoRef}/>
                     </div> 
-                    <Input label={"Apellido Paterno"} name = "apellido_paterno" ref={apellido_paternoRef}/>
-                    <Input label={"Apellido Materno"} name = "apellido_materno" ref={apellido_maternoRef}/>
-                    <Input label={"Nombres"} name = "nombres" ref={nombresRef}/>
-                    <Input label={"Correo Electrónico"} name = "correo" ref={correoRef}/>
-                    <Input label={"Contraseña"}  type = "password" name = "contraseña" ref={contraseñaRef}/>
-                    <Input label={"Teléfono"} name = "telefono" ref={telefonoRef}/>
+                    <Input label={"Apellido Paterno"} name = "apellido_paterno" refInput={apellido_paternoRef}/>
+                    <Input label={"Apellido Materno"} name = "apellido_materno" refInput={apellido_maternoRef}/>
+                    <Input label={"Nombres"} name = "nombres" refInput={nombresRef}/>
+                    <Input label={"Correo Electrónico"} name = "correo" refInput={correoRef}/>
+                    <Input label={"Contraseña"}  type = "password" name = "contraseña" refInput={contraseñaRef}/>
+                    <Input label={"Teléfono"} name = "telefono" refInput={telefonoRef}/>
                     <div className="fecha-genero" >
-                        <Input label={"Fecha de nacimiento"} type="date" name="fecha" ref={fechaRef}/>
+                        <Input label={"Fecha de nacimiento"} type="date" name="fecha" refInput={fechaRef}/>
                         <Selector label={"Sexo"} options={["Masculino","Femenino"]} name = "sexo" selectRef={sexoRef}/>
                     </div>
                     {/*<div className="ubicacion">
@@ -117,7 +117,7 @@ const Registro = ()=>{
                         <Selector label={"Ciudad"} options={[]}/>
                         <Selector label={"Distrito"} options={[]}/>
                     </div>*/ }
-                    <Input label={"Ingrese dirección"} name = "direccion" ref={direccionRef}/>
+                    <Input label={"Ingrese dirección"} name = "direccion" refInput={direccionRef}/>
                     <Selector label={"Grupo sanguíneo"} options={gruposSanguineos.map(grupo => grupo.nombre)} name = "grupo_sanguineo" selectRef={grupo_sanguineoRef}/>
                     {/*<div className="estado-civil">
                         <Selector label={"Estado Civil"} options={[]}/>
