@@ -76,8 +76,8 @@ const Login = () => {
                 <p className='subtitulo'>Ingresa tus datos como {esMedico ? "médico" : "paciente"}</p>
 
                 <div className='div-input'>
-                    <Input type={"email"} label={"Correo electrónico"} name={"email"} ref={emailRef} />
-                    <Input type={"password"} label={"Contraseña"} name={"password"} ref={contraseñaRef} />
+                    <Input type={"email"} label={"Correo electrónico"} name={"email"} refInput={emailRef} />
+                    <Input type={"password"} label={"Contraseña"} name={"password"} refInput={contraseñaRef} />
                 </div>
 
                 <div className="recuperar">
