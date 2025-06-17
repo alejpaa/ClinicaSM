@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { registrarMedico, loginMedico, obtenerMedico} from '../controllers/medico.controller';
+import { registrarMedico, loginMedico, obtenerMedico,mostrarCitasPendientesMedico } from '../controllers/medico.controller';
 
 const router = Router();
 
@@ -7,6 +7,7 @@ const router = Router();
 
 router.post('/login', loginMedico);
 router.post('/registrar', registrarMedico);
+router.get('/citas_pendientes/:id_medico', mostrarCitasPendientesMedico );
 
 router.get('/:id', async (req, res) => {
   try {

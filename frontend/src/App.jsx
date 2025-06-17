@@ -5,11 +5,12 @@ import Nosotros from "./components/home_page/Nosotros.jsx"
 
 import Inicio from "./components/medico_inicio/inicio.jsx"
 import Perfil from "./components/medico_inicio/perfil.jsx";
- {/* import CIta from "./components/medico_inicio/cita.jsx" 
- */}
+
 import MedicoLayout from "./components/medico_inicio/MedicoLayout.jsx"
 
 import Triaje from "./components/medico_inicio/triaje.jsx"
+import CitasProgramadasDoctor from "./components/medico_inicio/cita.jsx" 
+
 import PacienteTriaje from "./components/medico_inicio/PacienteTriaje.jsx"
 import Horario from "./components/medico_inicio/horario.jsx"
 import Turno from "./components/medico_inicio/turno.jsx"; 
@@ -40,7 +41,7 @@ const App = () => {
         <Route path="/inicio_medico/:id" element={<MedicoLayout />}>
           <Route index element={<Inicio />} />
           <Route path="perfil" element={<Perfil />} />
-          {/* <Route path="cita" element={<CIta />} /> */}
+           <Route path="cita" element={<CitasProgramadasDoctor />} /> 
           <Route path="triaje" element={<Triaje />} />
           <Route path="triaje/registrar/:id_admision" element={<PacienteTriaje />} />
           <Route path="horario" element={<Horario />} />

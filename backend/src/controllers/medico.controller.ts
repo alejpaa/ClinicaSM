@@ -47,6 +47,28 @@ export const registrarMedico = async (req: Request, res: Response) => {
     res.status(400).json({ error: error.message });
   }
 };
+export const mostrarCitasPendientesMedico = async (req: Request, res: Response) => {
+  try {
+    const id_medico = Number(req.params.id_medico);
+
+    if (isNaN(id_medico)) {
+      res.status(400).json({ error: 'ID de médico inválido' });
+      return;
+    }
+
+    const citas = await MedicoService.listarCitasPendientes(id_medico);
+
+    if (!citas || citas.length === 0) {
+      res.status(404).json({ mensaje: 'No hay citas activas futuras para este médico' });
+      return;
+    }
+
+    res.status(200).json(citas);
+  } catch (error: any) {
+    console.error("Error al obtener citas pendientes del médico:", error);
+    res.status(500).json({ error: error.message });
+  }
+};
 export const loginMedico = async (req: Request, res: Response) => {
   try {
     const { correo, password } = req.body;

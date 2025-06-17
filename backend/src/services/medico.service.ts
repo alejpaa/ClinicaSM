@@ -31,6 +31,9 @@ export class MedicoService {
 
     await MedicoRepository.registrarMedico(medico);
   }
+    static async listarCitasPendientes(id_medico: number): Promise<any[]> {
+      return await MedicoRepository.obtenerCitasProgramadasMedico(id_medico);
+    }
   static async obtenerMedicosPorIdEspecialidad(idEspecialidad: number) {
     return await MedicoRepository.buscarPorIdEspecialidad(idEspecialidad);
   }

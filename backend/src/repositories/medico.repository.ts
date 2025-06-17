@@ -80,4 +80,15 @@ export class MedicoRepository {
     );
     return rows as Medico[];
   }
+  
+  static obtenerCitasProgramadasMedico = async (id : number): Promise<any[]> => {
+  const [rows] = await pool.execute(
+    `CALL obtener_proximas_citasM(?);`,
+    [id]
+  );
+  if (Array.isArray(rows) && rows.length > 0) {
+    return rows[0] as any[];
+  }
+  return [];
+}
 }
