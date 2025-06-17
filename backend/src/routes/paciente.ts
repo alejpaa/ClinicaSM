@@ -24,7 +24,7 @@ router.get('/historial_citas/:numero_historia_clinica', verificarAuth, verificar
 router.get('/citas_pendientes/:numero_historia_clinica', verificarAuth, verificarPaciente, mostrarCitasPendientes);
 
 // Rutas para médicos que acceden a datos de pacientes
-router.get('/medico/:id', verificarAuth, listarPacientesPorMedico);
-router.get('/subturno/:id_subturno', verificarAuth, obtenerPacientesubturno);
+router.get('/medico/:id', listarPacientesPorMedico);
+router.get('/subturno/:id_subturno', obtenerPacientesubturno);
 
 export default router;

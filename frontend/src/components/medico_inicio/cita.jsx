@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import { Dialog } from "@headlessui/react";
+import { FaCalendarCheck } from "react-icons/fa";
 import CartillaCitaDoctor from "./CartillaCitaDoctor";
 
 const CitasProgramadasDoctor = () => {
   const medico = useOutletContext();
-
   const [citas, setCitas] = useState([]);
   const [citasFiltradas, setCitasFiltradas] = useState([]);
 
@@ -20,21 +20,19 @@ const CitasProgramadasDoctor = () => {
     const fetchCitasDoctor = async () => {
       try {
         const response = await fetch(`http://localhost:4000/medico/citas_pendientes/${medico.id_medico}`, {
-          credentials: 'include'
+          credentials: "include",
         });
         if (response.ok) {
           const data = await response.json();
           setCitas(data);
-          setCitasFiltradas(data); // Mostrar todas inicialmente
+          setCitasFiltradas(data);
         }
       } catch (error) {
         console.error("Error al cargar las citas del médico", error);
       }
     };
 
-    if (medico?.id_medico) {
-      fetchCitasDoctor();
-    }
+    if (medico?.id_medico) fetchCitasDoctor();
   }, [medico]);
 
   const abrirModal = (tipo, paciente) => {
@@ -50,20 +48,12 @@ const CitasProgramadasDoctor = () => {
     let filtradas = [...citas];
 
     if (fechaExacta) {
-      filtradas = filtradas.filter(cita =>
+      filtradas = filtradas.filter((cita) =>
         cita.fecha_atencion.startsWith(fechaExacta)
       );
     } else {
-      if (fechaInicio) {
-        filtradas = filtradas.filter(cita =>
-          cita.fecha_atencion >= fechaInicio
-        );
-      }
-      if (fechaFin) {
-        filtradas = filtradas.filter(cita =>
-          cita.fecha_atencion <= fechaFin
-        );
-      }
+      if (fechaInicio) filtradas = filtradas.filter((cita) => cita.fecha_atencion >= fechaInicio);
+      if (fechaFin) filtradas = filtradas.filter((cita) => cita.fecha_atencion <= fechaFin);
     }
 
     setCitasFiltradas(filtradas);
@@ -73,14 +63,18 @@ const CitasProgramadasDoctor = () => {
     setFechaInicio("");
     setFechaFin("");
     setFechaExacta("");
-    setCitasFiltradas(citas); // Mostrar todas de nuevo
+    setCitasFiltradas(citas);
   };
 
   return (
-    <div className="flex flex-row items-start gap-14 px-6 py-4">
-      {/* Sección de citas */}
-      <div className="w-3/5 flex flex-col">
-        <h2 className="text-2xl font-bold text-gray-800 mb-6">Citas Programadas</h2>
+<div className="flex flex-row items-start rounded-2xl gap-8 px-8 py-10 bg-white min-h-screen mt-10    ">
+      {/* Panel izquierdo - Citas */}
+      <div className="w-3/5 bg-white shadow-2xl rounded-2xl p-6 border border-blue-100">
+        <div className="flex items-center gap-3 mb-6">
+          <FaCalendarCheck className="text-blue-600 text-2xl" />
+          <h2 className="text-2xl font-extrabold text-blue-800">Citas Programadas</h2>
+        </div>
+
         {citasFiltradas.length === 0 ? (
           <p className="text-gray-600 italic">No hay pacientes programados para atender.</p>
         ) : (
@@ -97,69 +91,72 @@ const CitasProgramadasDoctor = () => {
         )}
       </div>
 
-      {/* Sección de filtros */}
-      <div className="w-2/5 bg-white rounded-2xl shadow p-6 pt-1">
-        <h2 className="text-xl font-semibold text-blue-700 mb-4">Filtros</h2>
+      {/* Panel derecho - Filtros */}
+      <div className="w-2/5 bg-white rounded-2xl shadow-2xl p-6 border border-blue-100 mt-4">
+  {/* Título estilizado */}
+  <div className="flex items-center gap-3 mb-4">
+    <FaCalendarCheck className="text-blue-600 text-xl" />
+    <h2 className="text-xl font-bold text-blue-800">Filtros</h2>
+  </div>
 
-        {/* Fechas desde-hasta */}
-        <div className="mb-4">
-          <div className="flex gap-4">
-            <div className="flex-1">
-              <label htmlFor="fechaInicio" className="block text-sm font-medium text-gray-600 mb-1">Desde:</label>
-              <input
-                type="date"
-                id="fechaInicio"
-                value={fechaInicio}
-                onChange={(e) => setFechaInicio(e.target.value)}
-                className="w-full border rounded px-3 py-2"
-              />
-            </div>
-            <div className="flex-1">
-              <label htmlFor="fechaFin" className="block text-sm font-medium text-gray-600 mb-1">Hasta:</label>
-              <input
-                type="date"
-                id="fechaFin"
-                value={fechaFin}
-                onChange={(e) => setFechaFin(e.target.value)}
-                className="w-full border rounded px-3 py-2"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Fecha exacta */}
-        <div className="mb-4">
-          <label className="block font-medium text-gray-700 mb-1">Fecha exacta:</label>
-          <input
-            type="date"
-            value={fechaExacta}
-            onChange={(e) => setFechaExacta(e.target.value)}
-            className="w-full border rounded px-3 py-2"
-          />
-        </div>
-
-        {/* Botones */}
-        <div className="flex flex-col gap-3">
-          <button
-            className="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 w-full cursor-pointer transition duration-200"
-            onClick={aplicarFiltros}
-          >
-            Aplicar Filtros
-          </button>
-          <button
-            className="bg-gray-200 text-gray-800 py-2 px-4 rounded hover:bg-gray-300 w-full cursor-pointer transition duration-200"
-            onClick={limpiarFiltros}
-          >
-            Quitar Filtros
-          </button>
-        </div>
+  {/* Fechas desde-hasta */}
+  <div className="mb-4">
+    <div className="flex gap-4">
+      <div className="flex-1">
+        <label className="block text-sm font-medium text-gray-600 mb-1">Desde:</label>
+        <input
+          type="date"
+          value={fechaInicio}
+          onChange={(e) => setFechaInicio(e.target.value)}
+          className="w-full border border-gray-300 rounded-lg px-3 py-2 shadow-sm"
+        />
       </div>
+      <div className="flex-1">
+        <label className="block text-sm font-medium text-gray-600 mb-1">Hasta:</label>
+        <input
+          type="date"
+          value={fechaFin}
+          onChange={(e) => setFechaFin(e.target.value)}
+          className="w-full border border-gray-300 rounded-lg px-3 py-2 shadow-sm"
+        />
+      </div>
+    </div>
+  </div>
+
+  {/* Fecha exacta */}
+  <div className="mb-4">
+    <label className="block font-medium text-gray-700 mb-1">Fecha exacta:</label>
+    <input
+      type="date"
+      value={fechaExacta}
+      onChange={(e) => setFechaExacta(e.target.value)}
+      className="w-full border border-gray-300 rounded-lg px-3 py-2 shadow-sm"
+    />
+  </div>
+
+  {/* Botones */}
+  <div className="flex flex-col gap-3">
+    <button
+      className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg w-full transition font-semibold shadow"
+      onClick={aplicarFiltros}
+    >
+      Aplicar Filtros
+    </button>
+    <button
+      className="bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded-lg w-full transition font-medium shadow-sm"
+      onClick={limpiarFiltros}
+    >
+      Quitar Filtros
+    </button>
+  </div>
+</div>
+
 
       {/* Modal */}
       <Dialog open={modalOpen} onClose={() => setModalOpen(false)} className="relative z-50">
         <div className="fixed inset-0 bg-black/30" aria-hidden="true" />
         <div className="fixed inset-0 flex items-center justify-center p-4">
-          <Dialog.Panel className="bg-white rounded-lg shadow-lg p-6 max-w-md w-full">
+          <Dialog.Panel className="bg-white rounded-xl shadow-lg p-6 max-w-md w-full">
             <Dialog.Title className="text-lg font-bold text-blue-800 mb-2">
               Información del Paciente
             </Dialog.Title>
@@ -168,7 +165,7 @@ const CitasProgramadasDoctor = () => {
             </Dialog.Description>
             <div className="mt-4 text-right">
               <button
-                className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition"
                 onClick={() => setModalOpen(false)}
               >
                 Cerrar
