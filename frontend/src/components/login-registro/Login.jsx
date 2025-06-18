@@ -102,10 +102,12 @@ const Login = () => {
                 </div>
 
                 <hr className='linea' />
-                <div className='sin-cuenta'>
-                    <p className='parrafo'>¿No tienes una cuenta?</p>
-                    <a className='registro-inferior'>Regístrate aquí</a>
-                </div>
+                {!esMedico && (
+                    <div className='sin-cuenta'>
+                        <p className='parrafo'>¿No tienes una cuenta?</p>
+                        <a className='registro-inferior'>Regístrate aquí</a>
+                    </div>
+                )}
             </section>
         </div>
     );

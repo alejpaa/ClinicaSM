@@ -14,6 +14,11 @@ import CitasProgramadasDoctor from "./components/medico_inicio/cita.jsx"
 import PacienteTriaje from "./components/medico_inicio/PacienteTriaje.jsx"
 import Horario from "./components/medico_inicio/horario.jsx"
 import Turno from "./components/medico_inicio/turno.jsx"; 
+import HistorialPacientes from "./components/medico_inicio/HistorialPacientes.jsx";
+import AdministrarMedicos from "./components/medico_inicio/AdministrarMedicos.jsx";
+import AdministrarHorarios from "./components/medico_inicio/AdministrarHorarios.jsx";
+import DetallePaciente from "./components/medico_inicio/DetallePaciente.jsx";
+import ErrorBoundary from "./components/medico_inicio/ErrorBoundary.jsx";
 
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 
@@ -41,11 +46,19 @@ const App = () => {
         <Route path="/inicio_medico/:id" element={<MedicoLayout />}>
           <Route index element={<Inicio />} />
           <Route path="perfil" element={<Perfil />} />
-           <Route path="cita" element={<CitasProgramadasDoctor />} /> 
+          <Route path="cita" element={<CitasProgramadasDoctor />} /> 
           <Route path="triaje" element={<Triaje />} />
           <Route path="triaje/registrar/:id_admision" element={<PacienteTriaje />} />
           <Route path="horario" element={<Horario />} />
           <Route path="horario/:id_turno" element={<Turno />} />
+          <Route path="historial-pacientes" element={<HistorialPacientes />} />
+          <Route path="detalle-paciente" element={<DetallePaciente />} />
+          <Route path="administrar-medicos" element={<AdministrarMedicos />} />
+          <Route path="administrar-horarios" element={
+            <ErrorBoundary>
+              <AdministrarHorarios />
+            </ErrorBoundary>
+          } />
         </Route>
         <Route path="/inicio_paciente/:numero_historia_clinica" element={<Inicio_paciente2/>}>
               <Route index element={<Pantalla_inicial/>}/>

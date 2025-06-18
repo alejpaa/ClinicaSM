@@ -31,7 +31,8 @@ const MedicoLayout = () => {
 
 
       {/* Panel de opciones */}
-      <MedicoPanelOpciones />
+      <MedicoPanelOpciones medico={medico} />
+
 
       {/* Contenido dinámico */}
       <main className="flex-1 container mx-auto px-4 mt-6 mb-10">
