@@ -6,6 +6,7 @@ import { Input } from './Input';
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+
 const Login = () => {
     const navigate = useNavigate();
     const emailRef = useRef();
@@ -105,7 +106,7 @@ const Login = () => {
                 {!esMedico && (
                     <div className='sin-cuenta'>
                         <p className='parrafo'>¿No tienes una cuenta?</p>
-                        <a className='registro-inferior'>Regístrate aquí</a>
+                        <a className='registro-inferior' onClick={() => navigate(`/registro`)}>Regístrate aquí</a>
                     </div>
                 )}
             </section>
