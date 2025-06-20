@@ -80,6 +80,13 @@ export class MedicoRepository {
     );
     return rows as Medico[];
   }
+  static async buscarPorIdDepartamento(idDepartamento: number): Promise<Medico[]> {
+    const [rows] = await pool.execute(
+      'SELECT * FROM Medico WHERE id_departamento = ?',
+      [idDepartamento]
+    );
+    return rows as Medico[];
+  }
   
   static obtenerCitasProgramadasMedico = async (id : number): Promise<any[]> => {
   const [rows] = await pool.execute(
@@ -91,4 +98,90 @@ export class MedicoRepository {
   }
   return [];
 }
+  static async actualizarMedico(id: number, datos: Partial<Medico>): Promise<void> {
+    const {
+      nombre,
+      apellido,
+      especialidad,
+      colegiatura,
+      telefono,
+      correo,
+      contraseña,
+      id_departamento,
+      rol_departamento
+    } = datos;
+
+    const campos: string[] = [];
+    const valores: (string | number | null)[] = [];
+
+    if (nombre !== undefined) {
+      campos.push('nombre = ?');
+      valores.push(nombre);
+    }
+    if (apellido !== undefined) {
+      campos.push('apellido = ?');
+      valores.push(apellido);
+    }
+    if (especialidad !== undefined) {
+      campos.push('especialidad = ?');
+      valores.push(especialidad);
+    }
+    if (colegiatura !== undefined) {
+      campos.push('colegiatura = ?');
+      valores.push(colegiatura);
+    }
+    if (telefono !== undefined) {
+      campos.push('telefono = ?');
+      valores.push(telefono);
+    }
+    if (correo !== undefined) {
+      campos.push('correo = ?');
+      valores.push(correo);
+    }
+    if (contraseña !== undefined) {
+      campos.push('contraseña = ?');
+      valores.push(contraseña);
+    }
+    if (id_departamento !== undefined) {
+      campos.push('id_departamento = ?');
+      valores.push(id_departamento);
+    }
+    if (rol_departamento !== undefined) {
+      campos.push('rol_departamento = ?');
+      valores.push(rol_departamento);
+    }
+
+    if (campos.length === 0) {
+      return; // No hay campos para actualizar
+    }
+
+    await pool.execute(
+      `UPDATE Medico SET ${campos.join(', ')} WHERE id_medico = ?`,
+      [...valores, id]
+    );
+  }
+
+  static async obtenerPacientesPorDepartamento(id_departamento: number) {
+    // Consulta: Pacientes atendidos en el departamento del médico
+    // Se obtiene la información relevante de paciente, admisión, médico y especialidad
+    const [rows] = await pool.execute(
+      `SELECT 
+        P.numero_historia_clinica,
+        P.nombre AS nombre,
+        P.apellido_paterno AS apellido,
+        A.fecha_atencion,
+        M.nombre AS medico,
+        E.nombre AS especialidad,
+        A.motivo,
+        A.estado
+      FROM Admision A
+      INNER JOIN Paciente P ON A.id_numero_historia_paciente = P.numero_historia_clinica
+      INNER JOIN Medico M ON A.id_medico = M.id_medico
+      INNER JOIN Especialidad E ON M.especialidad = E.id_especialidad
+      WHERE M.id_departamento = ?
+      ORDER BY A.fecha_atencion DESC`,
+      [id_departamento]
+    );
+    return rows;
+  }
 }

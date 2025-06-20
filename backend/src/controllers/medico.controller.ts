@@ -86,3 +86,45 @@ export const loginMedico = async (req: Request, res: Response) => {
     res.status(400).json({ error: error.message });
   }
 };
+export const listarMedicosPorDepartamento = async (req: Request, res: Response) => {
+  try {
+    const idDepartamento = Number(req.params.idDepartamento);
+    if (isNaN(idDepartamento)) {
+      res.status(400).json({ error: 'ID de departamento inválido' });
+      return;
+    }
+    const medicos = await MedicoService.obtenerMedicosPorDepartamento(idDepartamento);
+    // Excluir contraseña de cada médico
+    const medicosSinContraseña = medicos.map(({ contraseña, ...rest }) => rest);
+    res.json(medicosSinContraseña);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+};
+export const actualizarMedico = async (req: Request, res: Response) => {
+  try {
+    const id = Number(req.params.id);
+    if (isNaN(id)) {
+      res.status(400).json({ error: 'ID inválido' });
+      return ;
+    }
+    const datosActualizados = req.body;
+    await MedicoService.actualizarMedico(id, datosActualizados);
+    res.status(200).json({ message: 'Médico actualizado correctamente' });
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+};
+export const obtenerPacientesPorDepartamento = async (req: Request, res: Response) => {
+  try {
+    const idDepartamento = Number(req.params.idDepartamento);
+    if (isNaN(idDepartamento)) {
+      res.status(400).json({ error: 'ID de departamento inválido' });
+      return ;
+    }
+    const pacientes = await MedicoService.obtenerPacientesPorDepartamento(idDepartamento);
+    res.status(200).json(pacientes);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+};

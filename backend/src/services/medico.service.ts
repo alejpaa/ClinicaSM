@@ -37,4 +37,13 @@ export class MedicoService {
   static async obtenerMedicosPorIdEspecialidad(idEspecialidad: number) {
     return await MedicoRepository.buscarPorIdEspecialidad(idEspecialidad);
   }
+  static async obtenerMedicosPorDepartamento(idDepartamento: number) {
+    return await MedicoRepository.buscarPorIdDepartamento(idDepartamento);
+  }
+  static async obtenerPacientesPorDepartamento(id_departamento: number) {
+    return await MedicoRepository.obtenerPacientesPorDepartamento(id_departamento);
+  }
+  static async actualizarMedico(id: number, datos: Partial<Medico>): Promise<void> {
+    await MedicoRepository.actualizarMedico(id, datos);
+  }
 }

@@ -19,6 +19,7 @@ import AdministrarMedicos from "./components/medico_inicio/AdministrarMedicos.js
 import AdministrarHorarios from "./components/medico_inicio/AdministrarHorarios.jsx";
 import DetallePaciente from "./components/medico_inicio/DetallePaciente.jsx";
 import ErrorBoundary from "./components/medico_inicio/ErrorBoundary.jsx";
+import EditarMedico from "./components/medico_inicio/EditarMedico.jsx";
 
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 
@@ -59,6 +60,7 @@ const App = () => {
               <AdministrarHorarios />
             </ErrorBoundary>
           } />
+          <Route path="editar-medico/:id" element={<EditarMedico />} />
         </Route>
         <Route path="/inicio_paciente/:numero_historia_clinica" element={<Inicio_paciente2/>}>
               <Route index element={<Pantalla_inicial/>}/>

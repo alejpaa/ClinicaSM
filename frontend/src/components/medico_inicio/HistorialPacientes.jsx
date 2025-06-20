@@ -1,34 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 
 const HistorialPacientes = () => {
   const [historial, setHistorial] = useState([]);
   const navigate = useNavigate();
+  const medico = useOutletContext();
 
   useEffect(() => {
-    // Aquí deberías hacer la petición real a tu backend para obtener el historial de pacientes
-    // Ejemplo de datos simulados:
-    setHistorial([
-      {
-        id: 1,
-        nombre: "Carlos",
-        apellido: "Ramírez",
-        fecha_atencion: "2025-06-10",
-        medico: "Dra. Ana García",
-        especialidad: "Pediatría",
-        motivo: "Control de niño sano"
-      },
-      {
-        id: 2,
-        nombre: "Lucía",
-        apellido: "Torres",
-        fecha_atencion: "2025-06-12",
-        medico: "Dr. Juan Pérez",
-        especialidad: "Cardiología",
-        motivo: "Chequeo cardiaco"
-      }
-    ]);
-  }, []);
+    if (!medico?.id_departamento) return;
+    fetch(`http://localhost:4000/medico/pacientes/departamento/${medico.id_departamento}`)
+      .then((res) => res.json())
+      .then((data) => setHistorial(data))
+      .catch(() => setHistorial([]));
+  }, [medico]);
 
   return (
     <div className="bg-white rounded-xl shadow p-6 mt-8">
@@ -45,17 +29,19 @@ const HistorialPacientes = () => {
                 <th className="px-4 py-2 text-left">Médico</th>
                 <th className="px-4 py-2 text-left">Especialidad</th>
                 <th className="px-4 py-2 text-left">Motivo</th>
+                <th className="px-4 py-2 text-left">Estado</th>
                 <th className="px-4 py-2 text-left"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-blue-50">
-              {historial.map((h) => (
-                <tr key={h.id} className="hover:bg-blue-50">
+              {historial.map((h, idx) => (
+                <tr key={h.numero_historia_clinica || idx} className="hover:bg-blue-50">
                   <td className="px-4 py-2">{h.nombre} {h.apellido}</td>
-                  <td className="px-4 py-2">{h.fecha_atencion}</td>
+                  <td className="px-4 py-2">{h.fecha_atencion ? h.fecha_atencion.split('T')[0] : ''}</td>
                   <td className="px-4 py-2">{h.medico}</td>
                   <td className="px-4 py-2">{h.especialidad}</td>
                   <td className="px-4 py-2">{h.motivo}</td>
+                  <td className="px-4 py-2">{h.estado}</td>
                   <td className="px-4 py-2">
                     <button
                       className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-xs font-semibold"

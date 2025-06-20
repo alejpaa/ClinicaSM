@@ -53,10 +53,16 @@ const MedicoPanelOpciones = ({ medico }) => {
       {/* Panel de administración */}
       {esJefe && (
         <div className="bg-white rounded-xl shadow-md p-6 border border-blue-100">
-          <h3 className="text-lg font-semibold text-blue-800 mb-4 flex items-center gap-2">
-            <LayoutGrid className="w-5 h-5 text-blue-600" />
-            Panel de Administración del Departamento
+          <h3 className="text-lg font-semibold text-blue-800 mb-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+            <span className="flex items-center gap-2">
+              <LayoutGrid className="w-5 h-5 text-blue-600" />
+              {`Panel de Administración del ${medico.nombre_departamento ? ' ' + medico.nombre_departamento : ''}`}
+            </span>
+            <span className="text-sm text-gray-600 font-normal">
+              ({medico.rol_departamento})
+            </span>
           </h3>
+
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <Card onClick={() => navigate("historial-pacientes")} className="hover:shadow-xl cursor-pointer">
@@ -66,12 +72,19 @@ const MedicoPanelOpciones = ({ medico }) => {
               </CardContent>
             </Card>
 
-            <Card onClick={() => navigate("administrar-medicos")} className="hover:shadow-xl cursor-pointer">
-              <CardContent className="p-5 flex flex-col items-center gap-2">
-                <Users className="w-7 h-7 text-emerald-600" />
-                <span className="text-center text-sm font-medium">Administrar Médicos</span>
-              </CardContent>
-            </Card>
+            <Card
+                onClick={() =>
+                  navigate("administrar-medicos", {
+                    state: { idDepartamento: medico.id_departamento }
+                  })
+                }
+                className="hover:shadow-xl cursor-pointer"
+              >
+                <CardContent className="p-5 flex flex-col items-center gap-2">
+                  <Users className="w-7 h-7 text-emerald-600" />
+                  <span className="text-center text-sm font-medium">Administrar Médicos</span>
+                </CardContent>
+              </Card>
 
             <Card onClick={() => navigate("administrar-horarios")} className="hover:shadow-xl cursor-pointer">
               <CardContent className="p-5 flex flex-col items-center gap-2">

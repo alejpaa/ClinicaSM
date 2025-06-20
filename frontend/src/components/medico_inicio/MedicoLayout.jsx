@@ -9,6 +9,7 @@ const MedicoLayout = () => {
   const [medico, setMedico] = useState(null);
 
   useEffect(() => {
+    if (!id || medico) return; // Ya está cargado
     const obtenerDatos = async () => {
       try {
         const res = await axios.get(`http://localhost:4000/medico/${id}`);
@@ -18,8 +19,9 @@ const MedicoLayout = () => {
       }
     };
 
-    if (id) obtenerDatos();
-  }, [id]);
+    obtenerDatos();
+  }, [id, medico]);
+
 
   if (!medico) {
     return <p className="text-center mt-10 text-gray-500">Cargando datos del médico...</p>;
