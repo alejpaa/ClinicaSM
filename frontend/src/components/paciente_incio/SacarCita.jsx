@@ -11,7 +11,9 @@ export const SacarCita = () => {
 
     const [especialidades, setEspecialidades] = useState([]);
     const[doctores, setDoctores] = useState([]);
+    const[fechas, setFechas] = useState([]);
     const[horarios, setHorarios] = useState([]);
+   const [idMedicoSeleccionado, setIdMedicoSeleccionado] = useState(null);
 
     const dniRef = useRef();
     const apellidoPaternoRef = useRef();
@@ -24,8 +26,8 @@ export const SacarCita = () => {
     const horaRef = useRef();
 
     const obtenerDoctoresPorEspecialidad = async (nombreEspecialidadSeleccionado) => {
-
     
+
     const especialidadSeleccionada = especialidades.find(
         (e) => e.nombre === nombreEspecialidadSeleccionado
     );
@@ -39,6 +41,12 @@ export const SacarCita = () => {
         if (response.ok) {
             const data = await response.json();
             setDoctores(data);
+            if (data.length > 0 && data[0].id_medico) {
+            setIdMedicoSeleccionado(data[0].id_medico); // Esto ya dispara obtenerFechasPorDoctor
+            } else {
+            setIdMedicoSeleccionado(null);
+            setFechas([]);
+}
         } else {
             console.error("Error al obtener doctores por especialidad:", response.statusText);
             return [];
@@ -46,6 +54,23 @@ export const SacarCita = () => {
     }catch (error) {
         console.error("Error al obtener doctores por especialidad:", error);}
 }
+
+    const obtenerFechasPorDoctor = async (idDoctor) => {
+    try {
+        const response = await fetch(`http://localhost:4000/medico/fechasDisponibles/${idDoctor}`, {
+            credentials: 'include'
+        });
+        if (response.ok) {
+            const data = await response.json();
+            setFechas(data);
+            console.log("Horarios obtenidos:", data);
+        } else {
+            console.error("Error al obtener horarios para doctor:", response.statusText);
+        }
+    }catch (error) {
+        console.error("Error al obtener fechas por doctor:", error);
+    }
+    };
 
     useEffect(() => {
     const fetchInicial = async () => {
@@ -96,7 +121,12 @@ export const SacarCita = () => {
         }
     }, [especialidades]);
 
-
+    useEffect(() => {
+    if (idMedicoSeleccionado !== null) {
+        setFechas([]); 
+        obtenerFechasPorDoctor(idMedicoSeleccionado);
+    }
+    }, [idMedicoSeleccionado]);
 
     const handleSacarCita = () => {
         const data = {
@@ -125,8 +155,20 @@ export const SacarCita = () => {
                 <Input label={"Apellido Materno"} name="apellido_materno" refInput={apellidoMaternoRef}  disabled = {true}/>
                 <Input label={"Nombres"} name="nombres" refInput={nombresRef}  disabled = {true}/>
                 <Selector label={"Especialidad"} options={especialidades.map((e) => e.nombre)} name="especialidad" selectRef={especialidadRef} onChange={(e) => obtenerDoctoresPorEspecialidad(e.target.value)}  />
-                <Selector label={"Doctor"} options={doctores.length>0?doctores.map((e) => `${e.nombre} ${e.apellido}`) : ["No contamos con doctores para esta especialidad"]} name="doctor" selectRef={doctorRef} disabled={doctores.length === 0}/>
-                <Input label={"Fecha"} type="date" name="fecha" refInput={fechaRef} />
+                <Selector label={"Doctor"} options={doctores.length>0?doctores.map((e) => `${e.nombre} ${e.apellido}`) : ["No contamos con doctores para esta especialidad"]} name="doctor" selectRef={doctorRef} disabled={doctores.length === 0}
+                 onChange={(e) => {
+                const nombreCompleto = e.target.value;
+                const doctorSeleccionado = doctores.find(
+                    (d) => `${d.nombre} ${d.apellido}` === nombreCompleto
+                );
+                if (doctorSeleccionado) {
+                     setIdMedicoSeleccionado(doctorSeleccionado.id_medico);
+                } else {
+                    setIdMedicoSeleccionado(null);
+                    setFechas([]);
+                }
+                }}/>
+                <Selector label={"Fecha"} type="date" name="fecha" options={fechas?fechas.map(f => new Date(f.fecha).toLocaleDateString('es-PE')):["no hay fechas programadas"]} selectRef={fechaRef} disabled={doctores.length === 0}/>
                 <Selector  label = {"Hora"} type="text" name="hora" selectRef={horaRef} />
                 <Input label={"Motivo"} name="motivo" refInput={motivoRef} />
 

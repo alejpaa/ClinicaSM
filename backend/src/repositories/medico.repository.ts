@@ -184,4 +184,11 @@ export class MedicoRepository {
     );
     return rows;
   }
+  static async obtenerFechasDeTemporada(id_medico: number): Promise<any[]> {
+    const [rows] :any = await pool.execute(
+      `CALL obtener_fechas_dias_permitidos(?)`,
+      [id_medico]
+    );
+    return rows[0] as any[];
+  }
 }
