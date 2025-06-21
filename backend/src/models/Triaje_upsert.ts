@@ -1,5 +1,5 @@
 export interface Triaje_upsert {
-  id_admision: number;
+  id_admision: number; 
   talla: number;
   peso: number;
   temperatura: number;

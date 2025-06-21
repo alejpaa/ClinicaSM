@@ -3,7 +3,8 @@ import { TriajeRepository } from '../repositories/triaje.repository';
 
 export class TriajeService {
   /**
-   * Valida y procesa el triaje clínico
+   * Valida clínicamente los datos y procesa el triaje
+   * (insertando o actualizando según corresponda)
    */
   static async procesarTriaje(datos: Triaje_upsert): Promise<number> {
     const {
@@ -18,7 +19,11 @@ export class TriajeService {
       id_grupo_sanguineo
     } = datos;
 
-    // Validaciones clínicas
+    // Validaciones generales
+    if (!id_admision || id_admision <= 0) {
+      throw new Error('ID de admisión inválido o no especificado.');
+    }
+
     if (talla < 30 || talla > 300) {
       throw new Error('La talla debe estar entre 30 cm y 300 cm.');
     }
@@ -44,7 +49,15 @@ export class TriajeService {
     }
 
 
-
     return await TriajeRepository.guardarOActualizarTriaje(datos);
+  }
+
+
+  static async obtenerTriajePorAdmision(id_admision: number) {
+    if (!id_admision || id_admision <= 0) {
+      throw new Error('ID de admisión inválido.');
+    }
+
+    return await TriajeRepository.obtenerTriajePorAdmision(id_admision);
   }
 }

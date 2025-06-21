@@ -53,7 +53,7 @@ const App = () => {
           <Route path="horario" element={<Horario />} />
           <Route path="horario/:id_turno" element={<Turno />} />
           <Route path="historial-pacientes" element={<HistorialPacientes />} />
-          <Route path="detalle-paciente" element={<DetallePaciente />} />
+          <Route path="historial-pacientes/detalle-paciente" element={<DetallePaciente />} />
           <Route path="administrar-medicos" element={<AdministrarMedicos />} />
           <Route path="administrar-horarios" element={
             <ErrorBoundary>

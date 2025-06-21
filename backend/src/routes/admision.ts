@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import {  obtenerDetalleAdmisionPorId } from '../controllers/admision.controller';
+import { obtenerDetalleAdmisionPorId } from '../controllers/admision.controller';
 
 const router = Router();
 
-router.get('/detalle-por-id', obtenerDetalleAdmisionPorId);
+router.get('/obteneradmsion/:idadmision', obtenerDetalleAdmisionPorId);
 
 export default router;

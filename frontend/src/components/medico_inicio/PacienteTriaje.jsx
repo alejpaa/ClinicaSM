@@ -10,6 +10,8 @@ const PacienteTriaje = () => {
   const { id_admision } = useParams();
 
   const [grupos, setGrupos] = useState([]);
+  const [mensaje, setMensaje] = useState({ tipo: "", texto: "" });
+
   const [formulario, setFormulario] = useState({
     id_admision: id_admision || "",
     tipoDocumento: "DNI",
@@ -43,26 +45,59 @@ const PacienteTriaje = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      const payload = {
-        id_admision: Number(formulario.id_admision),
-        talla: Number(formulario.talla),
-        peso: Number(formulario.peso),
-        temperatura: Number(formulario.temperatura),
-        presion_arterial: formulario.presionArterial,
-        frecuencia_cardiaca: Number(formulario.ritmoCardiaco),
-        frecuencia_respiratoria: Number(formulario.frecuenciaRespiratoria),
-        saturacion_oxigeno: Number(formulario.saturacion),
-        id_grupo_sanguineo: formulario.id_grupo_sanguineo
-          ? Number(formulario.id_grupo_sanguineo)
-          : null
-      };
+    setMensaje({ tipo: "", texto: "" });
 
+    // Validación básica antes de enviar
+    const camposNumericos = [
+      "talla",
+      "peso",
+      "temperatura",
+      "ritmoCardiaco",
+      "frecuenciaRespiratoria",
+      "saturacion"
+    ];
+    for (const campo of camposNumericos) {
+      if (!formulario[campo] || isNaN(Number(formulario[campo]))) {
+        setMensaje({ tipo: "error", texto: `El campo ${campo} es obligatorio y debe ser un número válido.` });
+        return;
+      }
+    }
+    if (!formulario.presionArterial) {
+      setMensaje({ tipo: "error", texto: "El campo presionArterial es obligatorio." });
+      return;
+    }
+    if (!formulario.id_admision) {
+      setMensaje({ tipo: "error", texto: "No se encontró el id de admisión." });
+      return;
+    }
+
+    const payload = {
+      id_admision: Number(formulario.id_admision),
+      talla: Number(formulario.talla),
+      peso: Number(formulario.peso),
+      temperatura: Number(formulario.temperatura),
+      presion_arterial: formulario.presionArterial,
+      frecuencia_cardiaca: Number(formulario.ritmoCardiaco),
+      frecuencia_respiratoria: Number(formulario.frecuenciaRespiratoria),
+      saturacion_oxigeno: Number(formulario.saturacion),
+      id_grupo_sanguineo: formulario.id_grupo_sanguineo
+        ? Number(formulario.id_grupo_sanguineo)
+        : null
+    };
+
+    try {
       const res = await axios.post("http://localhost:4000/triaje/registrar", payload);
-      alert("Triaje registrado con ID: " + res.data.id_triaje);
+      setMensaje({ tipo: "success", texto: `Triaje registrado}` });
     } catch (error) {
-      console.error("Error al registrar triaje:", error);
-      alert("Error al registrar triaje");
+      let msg = "Error desconocido al registrar triaje.";
+      if (error.response?.data?.error) {
+        msg = error.response.data.error;
+      } else if (error.response?.data?.message) {
+        msg = error.response.data.message;
+      } else if (error.message) {
+        msg = error.message;
+      }
+      setMensaje({ tipo: "error", texto: msg });
     }
   };
 
@@ -72,18 +107,24 @@ const PacienteTriaje = () => {
 
   return (
     <div className="mt-10 px-8 py-10 bg-white rounded-2xl shadow-2xl border border-blue-100">
-
-
-      {/* Título */}
       <div className="flex items-center gap-3 mb-8">
         <FaHeartbeat className="text-red-500 text-3xl" />
         <h2 className="text-3xl font-extrabold text-blue-800">Formulario de Triaje</h2>
       </div>
 
-      {/* Formulario */}
+      {mensaje.texto && (
+        <div
+          className={`mb-6 px-4 py-3 rounded-lg shadow ${
+            mensaje.tipo === "success" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-700"
+          }`}
+        >
+          {mensaje.texto}
+        </div>
+      )}
+
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {/* Documento */}
+          {/* Tipo y número de documento */}
           <div>
             <label className="block text-gray-700 font-medium mb-1">Tipo de Documento</label>
             <select
@@ -96,7 +137,6 @@ const PacienteTriaje = () => {
               <option value="Pasaporte">Pasaporte</option>
             </select>
           </div>
-
           <div>
             <label className="block text-gray-700 font-medium mb-1">Número de Documento</label>
             <input
@@ -108,7 +148,7 @@ const PacienteTriaje = () => {
             />
           </div>
 
-          {/* Grupo Sanguíneo */}
+          {/* Grupo sanguíneo */}
           <div>
             <label className="block text-gray-700 font-medium mb-1">Grupo Sanguíneo</label>
             {paciente?.id_grupo_sanguineo ? (
@@ -136,7 +176,7 @@ const PacienteTriaje = () => {
             )}
           </div>
 
-          {/* Datos clínicos */}
+          {/* Campos clínicos */}
           {[
             { label: "Talla (cm)", name: "talla" },
             { label: "Peso (kg)", name: "peso" },
@@ -161,7 +201,6 @@ const PacienteTriaje = () => {
           ))}
         </div>
 
-        {/* Botón enviar */}
         <div className="pt-4">
           <button
             type="submit"

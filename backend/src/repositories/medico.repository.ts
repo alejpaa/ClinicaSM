@@ -173,7 +173,8 @@ export class MedicoRepository {
         M.nombre AS medico,
         E.nombre AS especialidad,
         A.motivo,
-        A.estado
+        A.estado,
+        A.id_admision
       FROM Admision A
       INNER JOIN Paciente P ON A.id_numero_historia_paciente = P.numero_historia_clinica
       INNER JOIN Medico M ON A.id_medico = M.id_medico

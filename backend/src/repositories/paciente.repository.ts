@@ -52,12 +52,19 @@ export class PacienteRepository {
   const [rows] = await pool.execute(
     `SELECT 
         p.*, 
-        a.id_admision
-     FROM Medico m
-     JOIN Admision a ON a.id_medico = m.id_medico
-     JOIN Citas_atendidas ca ON ca.id_admision = a.id_admision
-     JOIN Paciente p ON p.numero_historia_clinica = a.id_numero_historia_paciente
-     WHERE m.id_medico = ? AND a.estado = 'activo'`,
+        a_filtrada.id_admision
+     FROM (
+        SELECT 
+            a.*, 
+            ROW_NUMBER() OVER (
+              PARTITION BY a.id_numero_historia_paciente 
+              ORDER BY ABS(DATEDIFF(a.fecha_atencion, CURDATE()))
+            ) AS rn
+        FROM Admision a
+        WHERE a.estado = 'activo' AND a.id_medico = ?
+     ) a_filtrada
+     JOIN Paciente p ON p.numero_historia_clinica = a_filtrada.id_numero_historia_paciente
+     WHERE a_filtrada.rn = 1`,
     [id_medico]
   );
   return rows as any[];
