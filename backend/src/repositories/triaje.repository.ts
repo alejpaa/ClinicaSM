@@ -65,15 +65,12 @@ export class TriajeRepository {
         t.saturacion_oxigeno,
         gs.nombre AS grupo_sanguineo
       FROM Triaje t
-      JOIN Reporte_admision r ON r.id_triaje = t.id_triaje
-      JOIN Citas_atendidas ca ON ca.id_cita_atendida = r.id_cita_atendida
       LEFT JOIN Grupo_sanguineo gs ON gs.id_grupo_sanguineo = t.id_grupo_sanguineo
-      WHERE ca.id_admision = ?
-      ORDER BY r.fecha_reporte DESC
-      LIMIT 1`,
+      WHERE t.id_admision = ?`,
       [id_admision]
     );
 
     return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
   }
+
 }

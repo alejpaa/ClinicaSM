@@ -152,7 +152,7 @@ export class MedicoRepository {
     }
 
     if (campos.length === 0) {
-      return; // No hay campos para actualizar
+      return; 
     }
 
     await pool.execute(
@@ -162,9 +162,7 @@ export class MedicoRepository {
   }
 
   static async obtenerPacientesPorDepartamento(id_departamento: number) {
-    // Consulta: Pacientes atendidos en el departamento del médico
-    // Se obtiene la información relevante de paciente, admisión, médico y especialidad
-    const [rows] = await pool.execute(
+      const [rows] = await pool.execute(
       `SELECT 
         P.numero_historia_clinica,
         P.nombre AS nombre,

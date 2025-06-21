@@ -17,10 +17,6 @@ export const registrarTriaje = async (req: Request, res: Response) => {
     });
   }
 };
-
-/**
- * Controlador para obtener triaje por ID de admisión
- */
 export const obtenerTriajePorAdmision = async (req: Request, res: Response) => {
   try {
     const id_admision = Number(req.params.id_admision);
