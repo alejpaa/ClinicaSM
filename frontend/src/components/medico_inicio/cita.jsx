@@ -35,13 +35,44 @@ const CitasProgramadasDoctor = () => {
     if (medico?.id_medico) fetchCitasDoctor();
   }, [medico]);
 
-  const abrirModal = (tipo, paciente) => {
-    const contenido =
-      tipo === "triaje"
-        ? `Información de triaje del paciente ${paciente}.`
-        : `Historial clínico del paciente ${paciente}.`;
-    setModalContent(contenido);
-    setModalOpen(true);
+  const abrirModal = async (tipo, cita) => {
+    if (tipo === "triaje") {
+      setModalContent(<div className="text-blue-700">Cargando ficha de triaje...</div>);
+      setModalOpen(true);
+      try {
+        const res = await fetch(`http://localhost:4000/triaje/por-admision/${cita.id_admision}`);
+        if (res.ok) {
+          const triaje = await res.json();
+          setModalContent(
+            <div>
+              <div className="font-bold text-blue-700 mb-2">Ficha de Triaje</div>
+              <div className="space-y-1 text-gray-700">
+                <div><span className="font-semibold">Peso:</span> {triaje.peso} kg</div>
+                <div><span className="font-semibold">Talla:</span> {triaje.talla} cm</div>
+                <div><span className="font-semibold">Temperatura:</span> {triaje.temperatura} °C</div>
+                <div><span className="font-semibold">Presión Arterial:</span> {triaje.presion_arterial}</div>
+                <div><span className="font-semibold">Frecuencia Cardíaca:</span> {triaje.frecuencia_cardiaca} lpm</div>
+                <div><span className="font-semibold">Frecuencia Respiratoria:</span> {triaje.frecuencia_respiratoria} rpm</div>
+                <div><span className="font-semibold">Saturación de Oxígeno:</span> {triaje.saturacion_oxigeno} %</div>
+                <div><span className="font-semibold">Grupo Sanguíneo:</span> {triaje.grupo_sanguineo || 'No especificado'}</div>
+              </div>
+            </div>
+          );
+        } else {
+          setModalContent(<div className="text-red-600">No hay triaje registrado para este paciente.</div>);
+        }
+      } catch (err) {
+        setModalContent(<div className="text-red-600">Error al consultar el triaje.</div>);
+      }
+    } else {
+      setModalContent(
+        <div>
+          <div className="font-bold text-blue-700 mb-2">Historial Clínico</div>
+          <div>Historial clínico del paciente {cita.nombre_paciente}.</div>
+        </div>
+      );
+      setModalOpen(true);
+    }
   };
 
   const aplicarFiltros = () => {
@@ -83,8 +114,8 @@ const CitasProgramadasDoctor = () => {
               <CartillaCitaDoctor
                 key={index}
                 cita={cita}
-                onVerTriaje={() => abrirModal("triaje", cita.nombre_paciente)}
-                onVerHistorial={() => abrirModal("historial", cita.nombre_paciente)}
+                onVerTriaje={() => abrirModal("triaje", cita)}
+                onVerHistorial={() => abrirModal("historial", cita)}
               />
             ))}
           </div>
