@@ -128,3 +128,16 @@ export const obtenerPacientesPorDepartamento = async (req: Request, res: Respons
     res.status(500).json({ error: error.message });
   }
 };
+export const obtenerFechasPorIdMedico = async (req: Request, res: Response) => {
+  try {
+    const id = Number(req.params.idMedico);
+    if (isNaN(id)) {
+      res.status(400).json({ error: 'ID inválido' });
+      return;
+    }
+    const fechas = await MedicoService.obtenerFechasPorIdMedico(id);
+    res.json(fechas);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+};

@@ -46,4 +46,12 @@ export class MedicoService {
   static async actualizarMedico(id: number, datos: Partial<Medico>): Promise<void> {
     await MedicoRepository.actualizarMedico(id, datos);
   }
+  static async obtenerFechasPorIdMedico(id: number): Promise<any[]> {
+    const fechas = await MedicoRepository.obtenerFechasDeTemporada(id);
+    if (!fechas || fechas.length === 0) {
+      throw new Error('No se encontraron fechas para el médico especificado');
+      return [];
+    }
+    return fechas
+  }
 }
