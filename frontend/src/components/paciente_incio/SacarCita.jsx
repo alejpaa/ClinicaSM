@@ -199,7 +199,7 @@ export const SacarCita = () => {
                     obtenerHorariosDisponibles(idMedicoSeleccionado, fechaFormateada);
                     }
                 }}/>
-                <Selector  label = {"Hora"} type="text" name="hora" selectRef={horaRef} options={horarios?horarios.map(h => `${h.hora_inicio} - ${h.hora_fin}`) : ["No hay horarios disponibles"]}/>
+                <Selector  label = {"Hora"} type="text" name="hora" selectRef={horaRef} options={horarios.length>0 ? horarios.map(h => `${h.hora_inicio} - ${h.hora_fin}`) : ["No hay horarios disponibles"]} disabled={horarios.length === 0}/>
                 <Input label={"Motivo"} name="motivo" refInput={motivoRef} />
 
                 <button onClick={handleSacarCita} className="boton-registrar">Sacar Cita</button>
