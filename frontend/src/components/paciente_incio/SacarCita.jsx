@@ -25,6 +25,11 @@ export const SacarCita = () => {
     const motivoRef = useRef();
     const horaRef = useRef();
 
+    function formatearFecha(fechaEs) {
+    const [dia, mes, anio] = fechaEs.split('/');
+    return `${anio}-${mes.padStart(2, '0')}-${dia.padStart(2, '0')}`;
+    }
+
     const obtenerDoctoresPorEspecialidad = async (nombreEspecialidadSeleccionado) => {
     
 
@@ -69,6 +74,24 @@ export const SacarCita = () => {
         }
     }catch (error) {
         console.error("Error al obtener fechas por doctor:", error);
+    }
+    };
+
+    const obtenerHorariosDisponibles = async (idDoctor, fechaSeleccionada) => {
+    try {
+        const response = await fetch(`http://localhost:4000/admision/obtenerhorarios/${idDoctor}/${fechaSeleccionada}`, {
+            credentials: 'include'
+        });
+        if (response.ok) {
+            const data = await response.json();
+            setHorarios(data);
+            console.log(`id docotor: ${idDoctor}, fecha seleccionada: ${fechaSeleccionada}`);
+            console.log("Intervalo de horarios obtenidos:", data);
+        } else {
+            console.error("Error al obtener horarios para doctor:", response.statusText);
+        }
+    } catch (error) {
+        console.error("Error al obtener horarios disponibles:", error);
     }
     };
 
@@ -168,8 +191,15 @@ export const SacarCita = () => {
                     setFechas([]);
                 }
                 }}/>
-                <Selector label={"Fecha"} type="date" name="fecha" options={fechas?fechas.map(f => new Date(f.fecha).toLocaleDateString('es-PE')):["no hay fechas programadas"]} selectRef={fechaRef} disabled={doctores.length === 0}/>
-                <Selector  label = {"Hora"} type="text" name="hora" selectRef={horaRef} />
+                <Selector label={"Fecha"} type="date" name="fecha" options={fechas?fechas.map(f => new Date(f.fecha).toLocaleDateString('es-PE')):["no hay fechas programadas"]} selectRef={fechaRef} disabled={doctores.length === 0}
+                    onChange={(e) => {
+                    const fechaSeleccionada = e.target.value;
+                    if (fechaSeleccionada && idMedicoSeleccionado) {
+                    const fechaFormateada = formatearFecha(fechaSeleccionada);
+                    obtenerHorariosDisponibles(idMedicoSeleccionado, fechaFormateada);
+                    }
+                }}/>
+                <Selector  label = {"Hora"} type="text" name="hora" selectRef={horaRef} options={horarios?horarios.map(h => `${h.hora_inicio} - ${h.hora_fin}`) : ["No hay horarios disponibles"]}/>
                 <Input label={"Motivo"} name="motivo" refInput={motivoRef} />
 
                 <button onClick={handleSacarCita} className="boton-registrar">Sacar Cita</button>

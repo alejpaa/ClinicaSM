@@ -19,3 +19,21 @@ export const obtenerDetalleAdmisionPorId = async (req:Request , res:Response) =>
     res.status(500).json({ error: error.message });
   }
 };
+
+export const obtenerHorariosDisponibles = async (req:Request , res:Response) => {
+  try {
+    const { idmedico, fechadeseada } = req.params;
+    if (!fechadeseada || !idmedico) {
+      res.status(400).json({ error: 'Faltan parámetros fechaDeseada o id_medico' });
+      return ;
+    }
+    const horarios = await AdmisionService.obtenerHorariosDisponibles(new Date(fechadeseada), Number(idmedico));
+    if (!horarios) {
+      res.status(404).json({ error: 'No se encontraron horarios disponibles' });
+      return ;
+    }
+    res.json(horarios);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+}
