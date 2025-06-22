@@ -5,7 +5,7 @@ export class AdmisionService {
   static async obtenerDetalleAdmisionPorId(id_admision: number) {
     return await AdmisionRepository.obtenerDetalleAdmisionPorId(id_admision);
   }
-  static async obtenerHorariosDisponibles(fechaDeseada: Date, id_medico: number) {
+  static async obtenerHorariosDisponibles(fechaDeseada: String, id_medico: number) {
     return await AdmisionRepository.obtenerHorariosDisponibles(fechaDeseada, id_medico);
   }
 }

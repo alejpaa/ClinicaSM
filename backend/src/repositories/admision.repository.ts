@@ -10,7 +10,7 @@ export class AdmisionRepository {
     return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
   }
 
-  static async obtenerHorariosDisponibles(fechaDeseada: Date, id_medico: number) {
+  static async obtenerHorariosDisponibles(fechaDeseada: String, id_medico: number) {
     // Usar la vista vista_horarios_disponibles para obtener los horarios disponibles
     const [rows] = await pool.execute(
       `CALL obtenerHorariosDisponibles(?,?)`,

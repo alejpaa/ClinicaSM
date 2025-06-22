@@ -27,7 +27,7 @@ export const obtenerHorariosDisponibles = async (req:Request , res:Response) => 
       res.status(400).json({ error: 'Faltan parámetros fechaDeseada o id_medico' });
       return ;
     }
-    const horarios = await AdmisionService.obtenerHorariosDisponibles(new Date(fechadeseada), Number(idmedico));
+    const horarios = await AdmisionService.obtenerHorariosDisponibles(fechadeseada, Number(idmedico));
     if (!horarios) {
       res.status(404).json({ error: 'No se encontraron horarios disponibles' });
       return ;
