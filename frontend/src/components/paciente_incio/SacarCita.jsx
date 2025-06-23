@@ -9,11 +9,14 @@ import { useEffect, useRef,useState } from "react";
 
 export const SacarCita = () => {
 
+    const id_paciente = localStorage.getItem("id_paciente");
     const [especialidades, setEspecialidades] = useState([]);
     const[doctores, setDoctores] = useState([]);
     const[fechas, setFechas] = useState([]);
     const[horarios, setHorarios] = useState([]);
    const [idMedicoSeleccionado, setIdMedicoSeleccionado] = useState(null);
+   const [subTurnoSeleccionado, setSubTurnoSeleccionado] = useState(null);
+
 
     const dniRef = useRef();
     const apellidoPaternoRef = useRef();
@@ -151,20 +154,48 @@ export const SacarCita = () => {
     }
     }, [idMedicoSeleccionado]);
 
-    const handleSacarCita = () => {
-        const data = {
-            dni: dniRef.current.value,
-            apellido_paterno: apellidoPaternoRef.current.value,
-            apellido_materno: apellidoMaternoRef.current.value,
-            nombres: nombresRef.current.value,
-            especialidad: especialidadRef.current.value,
-            doctor: doctorRef.current.value,
-            fecha: fechaRef.current.value,
-            motivo: motivoRef.current.value,
+    const handleSacarCita = async () => {
+        const motivo = motivoRef.current.value;
+        const horaSeleccionada = horaRef.current.value;
+
+        if (!horaSeleccionada || !fechaRef.current.value || !doctorRef.current.value || !especialidadRef.current.value) {
+            alert("Por favor, completa todos los campos.");
+            return;
+        }
+
+        const fechaSeleccionada = fechaRef.current.value;
+
+        const citaData = {
+            idPaciente: id_paciente,
+            idmedico: idMedicoSeleccionado,
+            idsubturno: subTurnoSeleccionado, 
+            fechaatencion: formatearFecha(fechaSeleccionada),
+            motivo: motivo,
         };
-        console.log("Datos de cita:", data);
-        alert("Cita registrada (simulado)");
+
+        try {
+            const response = await fetch("http://localhost:4000/admision/sacarcita", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: 'include',
+                body: JSON.stringify(citaData)
+            });
+
+            if (response.ok) {
+                alert("Cita médica agendada exitosamente.");
+                // Puedes limpiar los campos o redirigir aquí si lo deseas
+            } else {
+                const errorData = await response.json();
+                throw new Error(errorData.error || "Error al agendar la cita.");
+            }
+        } catch (error) {
+            console.error("Error al sacar cita:", error);
+            alert("No se pudo agendar la cita. Inténtalo de nuevo más tarde.");
+        }
     };
+
 
     return (
         <div className="div-general">
@@ -199,7 +230,20 @@ export const SacarCita = () => {
                     obtenerHorariosDisponibles(idMedicoSeleccionado, fechaFormateada);
                     }
                 }}/>
-                <Selector  label = {"Hora"} type="text" name="hora" selectRef={horaRef} options={horarios.length>0 ? horarios.map(h => `${h.hora_inicio} - ${h.hora_fin}`) : ["No hay horarios disponibles"]} disabled={horarios.length === 0}/>
+                <Selector  label = {"Hora"} type="text" name="hora" selectRef={horaRef} options={horarios.length>0 ? horarios.map(h => `${h.hora_inicio} - ${h.hora_fin}`) : ["No hay horarios disponibles"]} disabled={horarios.length === 0}
+                    onChange={(e) => {
+                        const seleccion = e.target.value;
+                        const encontrado = horarios.find(
+                        (h) => `${h.hora_inicio} - ${h.hora_fin}` === seleccion
+                        );
+                        if (encontrado) {
+                        setSubTurnoSeleccionado(encontrado.id_sub_turno)
+                        console.log("Sub turno seleccionado:", encontrado.id_sub_turno);
+                        } else {
+                        setSubTurnoSeleccionado(null);
+                        }
+                    }}
+                />
                 <Input label={"Motivo"} name="motivo" refInput={motivoRef} />
 
                 <button onClick={handleSacarCita} className="boton-registrar">Sacar Cita</button>

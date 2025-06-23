@@ -18,4 +18,14 @@ export class AdmisionRepository {
     );
     return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
   }
+
+  static async sacarCita(idPaciente: number, idMedico: number, idSubTurno: number, fechaAtencion: string,motivo: string) {
+    // Usar el procedimiento almacenado sacarCita para crear una cita
+    const [result]: any = await pool.execute(
+      `CALL sacarCita(?,?,?,?,?)`,
+      [idPaciente, idMedico, idSubTurno, fechaAtencion,motivo]
+    );
+    return result && result.affectedRows > 0; // verificar si se afectaron filas
+
+  }
 }
