@@ -29,6 +29,7 @@ import { Pantalla_inicial } from "./components/paciente_incio/Pantalla_inicial.j
 import { SacarCita } from "./components/paciente_incio/SacarCita.jsx"
 import { HistorialDeCitas } from "./components/paciente_incio/HistorialDeCitas.jsx"
 import CitasProgramadas  from "./components/paciente_incio/CitasProgramadas.jsx"
+import Especialidades from "./components/home_page/Especialidades.jsx"
 
 
 
@@ -41,6 +42,7 @@ const App = () => {
         <Route path="/login" element={<Login/>}/>
         <Route path="/registro" element={<Registro/>}/>
         <Route path="/nosotros" element={<Nosotros/>}/>
+        <Route path="/especialidades" element={<Especialidades/>}/>
         {/* Puedes agregar más rutas aquí según sea necesario */}
 
         {/* Rutas anidadas del médico */}

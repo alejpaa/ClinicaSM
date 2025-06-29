@@ -399,7 +399,7 @@ const BlocksEspecialidades = () => {
         {/* ---------------- ENLACE A "Ver todas las especialidades" ---------------- */}
         <div className="mt-2 flex items-center justify-between">
           <a
-            href="#"
+            href="/especialidades"
             className="text-brand-blue text-blue-800 font-medium hover:text-blue-500 text-sm"
           >
             + Ver todas las especialidades
