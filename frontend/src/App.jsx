@@ -31,6 +31,7 @@ import { SacarCita } from "./components/paciente_incio/SacarCita.jsx"
 import { HistorialDeCitas } from "./components/paciente_incio/HistorialDeCitas.jsx"
 import CitasProgramadas  from "./components/paciente_incio/CitasProgramadas.jsx"
 import Especialidades from "@pages/Especialidades/Especialidades.jsx"
+import EspecialidadDetalle from "@pages/Especialidades/EspecialidadDetalle.jsx"
 
 
 
@@ -42,8 +43,9 @@ const App = () => {
         <Route path="/" element={<MainLayout />}>
           {/* Aquí puedes agregar rutas que se renderizarán dentro del MainLayout */}
           <Route index element={<HomePage />} />
-          <Route path="/nosotros" element={<Nosotros />} />
-          <Route path="/especialidades" element={<Especialidades />} /> 
+          <Route path="nosotros" element={<Nosotros />} />
+          <Route path="especialidades" element={<Especialidades />} /> 
+          <Route path="especialidad/:nombreEspecialidad" element={<EspecialidadDetalle />} />
         </Route>
         
         <Route path="/login" element={<Login/>}/>

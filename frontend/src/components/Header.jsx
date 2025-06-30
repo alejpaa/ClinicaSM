@@ -5,7 +5,11 @@ const Header = () => {
     <div className="sticky top-0 z-50">
       <header className="bg-blue-800 py-2 relative rounded-3xl shadow-lg shadow-blue-200 m-4">
         <div className="container mx-auto flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <img src={logo} alt="Logo" className="w-14 h-14" />
+          
+          <a href="/">
+            <img src={logo} alt="Logo" className="w-14 h-14" />
+          </a>
+
           <div className="text-center">
             <h1 className="text-3xl font-bold font-serif italic text-blue-200">
               Clínica San Marcos

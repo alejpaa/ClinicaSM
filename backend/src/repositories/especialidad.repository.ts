@@ -23,4 +23,4 @@ export class EspecialidadRepository {
     const [rows] = await pool.execute(query);
     return rows as Especialidad[];
   }
-}
+} 

@@ -8,7 +8,7 @@ const BlocksEspecialidades = () => {
   useEffect(() => {
     const fetchEspecialidades = async () => {
       try {
-        const response = await fetch('http://localhost:4000/especialidad/');
+        const response = await fetch('http://localhost:4000/especialidad?limit=16');
         if (response.ok) {
           const data = await response.json();
           setEspecialidades(data);
@@ -89,7 +89,8 @@ const BlocksEspecialidades = () => {
           ) : (
             // Mostrar especialidades reales de la API
             especialidades.map((especialidad) => (
-              <div
+              <a
+                href={`/especialidad/${especialidad.nombre}`}
                 key={especialidad.id_especialidad}
                 className="relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 group cursor-pointer"
               >
@@ -142,7 +143,7 @@ const BlocksEspecialidades = () => {
                     />
                   </svg>
                 </div>
-              </div>
+              </a>
             ))
           )}
         </div>
