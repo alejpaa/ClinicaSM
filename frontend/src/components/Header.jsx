@@ -1,4 +1,4 @@
-import logo from '../../assets/logo_clinica.png'
+import logo from '@assets/logo_clinica.png'
 
 const Header = () => {
   return (

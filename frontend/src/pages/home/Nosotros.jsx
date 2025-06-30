@@ -1,10 +1,8 @@
-import enfermera from "../../assets/img_enfermera.png"
-import doctor from "../../assets/img_doctor_home.png"
-import ambiente from "../../assets/icons/ambiente_home.svg"
-import maletin from "../../assets/icons/medico_home.svg"
-import especialidades from "../../assets/icons/heart_home.svg"
-import Header from "./Header"
-import Contactanos from "./Contactanos"
+import enfermera from "@assets/img_enfermera.png"
+import doctor from "@assets/img_doctor_home.png"
+import ambiente from "@assets/icons/ambiente_home.svg"
+import maletin from "@assets/icons/medico_home.svg"
+import especialidades from "@assets/icons/heart_home.svg"
 
 const Nosotros = () =>{
   return (

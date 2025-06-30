@@ -1,5 +1,5 @@
 import { FaFacebookF, FaInstagram, FaYoutube, FaLinkedin } from "react-icons/fa"
-import logo_nombre from '../../assets/img_logo_sinFondo_comp.png'
+import logo_nombre from '@assets/img_logo_sinFondo_comp.png'
 
 const Contactanos = () => {
   return (

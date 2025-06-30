@@ -1,7 +1,7 @@
 import { use, useState } from "react";
 import "./Inicio_paciente.css";
 import { FaUser } from 'react-icons/fa';
-import imagen from '../../assets/logo_clinica.png';
+import imagen from '@assets/logo_clinica.png';
 import { MdLocalHospital } from 'react-icons/md';
 import { Informacion_paciente } from "../Informacion-paciente";
 import { Outlet, useNavigate } from "react-router-dom";

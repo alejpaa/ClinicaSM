@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import Header from '../home_page/Header';
-import Contactanos from '../home_page/Contactanos';
+import Header from '../Header';
+import Contactanos from '../Contactanos';
 
 const Especialidades = () => {
   const [especialidades, setEspecialidades] = useState([]);
@@ -40,18 +40,6 @@ const Especialidades = () => {
       <Header />
       
       <div className="min-h-screen bg-gray-50">
-        {/* Nose podria poner acaxd */}
-        {/* <section className="bg-gradient-to-br from-blue-700 to-blue-500 text-white py-20 px-5 text-center">
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Nuestras Especialidades Médicas
-            </h1>
-            <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-90 leading-relaxed">
-              En Clínica San Marcos contamos con más de 40 especialidades médicas 
-              para brindarte la mejor atención en salud
-            </p>
-          </div>
-        </section> */}
 
         {/* Grid de Especialidades */}
         <section className="py-16 px-5">

@@ -1,5 +1,5 @@
 import './Login.css';
-import imagen from '../../assets/intro-stella.png';
+import imagen from '@assets/intro-stella.png';
 import { FaFacebookF } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
 import { Input } from './Input';
