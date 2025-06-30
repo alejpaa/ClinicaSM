@@ -1,7 +1,8 @@
-import HomePage from "./components/home_page/HomePage.jsx"
+import HomePage from "@pages/home/HomePage.jsx"
+import MainLayout from "@layouts/MainLayout.jsx"
 import Login from "./components/login-registro/Login.jsx"
 import Registro from "./components/login-registro/Registro.jsx"
-import Nosotros from "./components/home_page/Nosotros.jsx"
+import Nosotros from "@pages/home/Nosotros.jsx"
 
 import Inicio from "./components/medico_inicio/inicio.jsx"
 import Perfil from "./components/medico_inicio/perfil.jsx";
@@ -29,7 +30,7 @@ import { Pantalla_inicial } from "./components/paciente_incio/Pantalla_inicial.j
 import { SacarCita } from "./components/paciente_incio/SacarCita.jsx"
 import { HistorialDeCitas } from "./components/paciente_incio/HistorialDeCitas.jsx"
 import CitasProgramadas  from "./components/paciente_incio/CitasProgramadas.jsx"
-import Especialidades from "./components/home_page/Especialidades.jsx"
+import Especialidades from "@pages/Especialidades/Especialidades.jsx"
 
 
 
@@ -37,12 +38,16 @@ const App = () => {
   return (
     <Router>
       <Routes>
-         {/* Rutas generales */}
-        <Route path="/" element={<HomePage/>}/>
+         {/* MainLayout */}
+        <Route path="/" element={<MainLayout />}>
+          {/* Aquí puedes agregar rutas que se renderizarán dentro del MainLayout */}
+          <Route index element={<HomePage />} />
+          <Route path="/nosotros" element={<Nosotros />} />
+          <Route path="/especialidades" element={<Especialidades />} /> 
+        </Route>
+        
         <Route path="/login" element={<Login/>}/>
         <Route path="/registro" element={<Registro/>}/>
-        <Route path="/nosotros" element={<Nosotros/>}/>
-        <Route path="/especialidades" element={<Especialidades/>}/>
         {/* Puedes agregar más rutas aquí según sea necesario */}
 
         {/* Rutas anidadas del médico */}
