@@ -10,8 +10,17 @@ export class EspecialidadRepository {
     );
   }
 
-  static async getAllEspecialiades(): Promise<Especialidad[]> {
-    const [rows] = await pool.execute(`SELECT * FROM Especialidad`);
+  static async getAllEspecialiades(limit?: number): Promise<Especialidad[]> {
+    let query = `SELECT * FROM Especialidad`;
+    
+    // Si se proporciona un límite, agregarlo a la consulta
+    if (limit !== undefined && limit > 0) {
+      query += ` LIMIT ${limit}`;
+    }
+
+    console.log("Ejecutando consulta:", query);
+
+    const [rows] = await pool.execute(query);
     return rows as Especialidad[];
   }
 }
