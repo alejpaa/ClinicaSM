@@ -1,0 +1,1647 @@
+openapi: 3.0.3
+info:
+  title: Clínica Management System API
+  description: |
+    API para el sistema de gestión de clínica que incluye manejo de pacientes, médicos, 
+    especialidades, turnos, admisiones, triaje y más funcionalidades médicas.
+    
+    ## Autenticación
+    La mayoría de endpoints requieren autenticación JWT. Incluir el token en el header:
+    `Authorization: Bearer <token>`
+    
+    ## Códigos de Estado
+    - 200: Éxito
+    - 201: Creado exitosamente
+    - 400: Error en la solicitud
+    - 401: No autorizado
+    - 404: No encontrado
+    - 500: Error interno del servidor
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@clinica.com
+servers:
+  - url: http://localhost:3000
+    description: Servidor de desarrollo
+  - url: https://api.clinica.com
+    description: Servidor de producción
+
+tags:
+  - name: Pacientes
+    description: Gestión de pacientes
+  - name: Médicos
+    description: Gestión de médicos
+  - name: Especialidades
+    description: Gestión de especialidades médicas
+  - name: Turnos
+    description: Gestión de turnos médicos
+  - name: Subturnos
+    description: Gestión de subturnos
+  - name: Admisión
+    description: Gestión de admisiones hospitalarias
+  - name: Triaje
+    description: Sistema de triaje médico
+  - name: Departamentos
+    description: Gestión de departamentos
+  - name: Grupos Sanguíneos
+    description: Gestión de tipos de sangre
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Mensaje de error
+        details:
+          type: string
+          description: Detalles adicionales del error
+      example:
+        error: "Error de validación"
+        details: "El campo email es requerido"
+        
+    Paciente:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID único del paciente
+        nombres:
+          type: string
+          description: Nombres del paciente
+        apellidos:
+          type: string
+          description: Apellidos del paciente
+        dni:
+          type: string
+          description: Documento Nacional de Identidad
+        telefono:
+          type: string
+          description: Número de teléfono
+        email:
+          type: string
+          format: email
+          description: Correo electrónico
+        fecha_nacimiento:
+          type: string
+          format: date
+          description: Fecha de nacimiento
+        direccion:
+          type: string
+          description: Dirección de residencia
+        genero:
+          type: string
+          enum: [M, F]
+          description: Género del paciente
+        estado_civil:
+          type: string
+          description: Estado civil
+        ocupacion:
+          type: string
+          description: Ocupación laboral
+        contacto_emergencia:
+          type: string
+          description: Contacto de emergencia
+        grupo_sanguineo_id:
+          type: integer
+          description: ID del grupo sanguíneo
+      example:
+        id: 1
+        nombres: "Juan Carlos"
+        apellidos: "Pérez García"
+        dni: "12345678"
+        telefono: "+1234567890"
+        email: "juan.perez@email.com"
+        fecha_nacimiento: "1990-05-15"
+        direccion: "Av. Principal 123"
+        genero: "M"
+        estado_civil: "Soltero"
+        ocupacion: "Ingeniero"
+        contacto_emergencia: "Ana Pérez - 987654321"
+        grupo_sanguineo_id: 1
+
+    Medico:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID único del médico
+        nombres:
+          type: string
+          description: Nombres del médico
+        apellidos:
+          type: string
+          description: Apellidos del médico
+        dni:
+          type: string
+          description: Documento Nacional de Identidad
+        telefono:
+          type: string
+          description: Número de teléfono
+        email:
+          type: string
+          format: email
+          description: Correo electrónico
+        num_colegiatura:
+          type: string
+          description: Número de colegiatura médica
+        especialidad_id:
+          type: integer
+          description: ID de la especialidad médica
+        fecha_contratacion:
+          type: string
+          format: date
+          description: Fecha de contratación
+        password:
+          type: string
+          format: password
+          description: Contraseña (solo para creación/actualización)
+      example:
+        id: 1
+        nombres: "María Elena"
+        apellidos: "García López"
+        dni: "87654321"
+        telefono: "+1987654321"
+        email: "dra.garcia@clinica.com"
+        num_colegiatura: "COL123456"
+        especialidad_id: 1
+        fecha_contratacion: "2020-01-15"
+
+    Especialidad:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID único de la especialidad
+        nombre:
+          type: string
+          description: Nombre de la especialidad
+        descripcion:
+          type: string
+          description: Descripción de la especialidad
+      example:
+        id: 1
+        nombre: "Cardiología"
+        descripcion: "Especialidad médica que se ocupa del diagnóstico y tratamiento de las enfermedades del corazón"
+
+    Turno:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID único del turno
+        paciente_id:
+          type: integer
+          description: ID del paciente
+        medico_id:
+          type: integer
+          description: ID del médico
+        fecha:
+          type: string
+          format: date-time
+          description: Fecha y hora del turno
+        estado:
+          type: string
+          enum: [pendiente, confirmado, cancelado, completado]
+          description: Estado del turno
+        motivo_consulta:
+          type: string
+          description: Motivo de la consulta
+        observaciones:
+          type: string
+          description: Observaciones adicionales
+      example:
+        id: 1
+        paciente_id: 1
+        medico_id: 1
+        fecha: "2024-01-15T10:00:00Z"
+        estado: "confirmado"
+        motivo_consulta: "Control de rutina"
+        observaciones: "Paciente en ayunas"
+
+    Subturno:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID único del subturno
+        turno_id:
+          type: integer
+          description: ID del turno principal
+        hora_inicio:
+          type: string
+          format: time
+          description: Hora de inicio
+        hora_fin:
+          type: string
+          format: time
+          description: Hora de finalización
+        disponible:
+          type: boolean
+          description: Disponibilidad del subturno
+      example:
+        id: 1
+        turno_id: 1
+        hora_inicio: "10:00:00"
+        hora_fin: "10:30:00"
+        disponible: true
+
+    Admision:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID único de la admisión
+        paciente_id:
+          type: integer
+          description: ID del paciente
+        medico_id:
+          type: integer
+          description: ID del médico responsable
+        fecha_ingreso:
+          type: string
+          format: date-time
+          description: Fecha y hora de ingreso
+        fecha_alta:
+          type: string
+          format: date-time
+          description: Fecha y hora de alta
+        diagnostico:
+          type: string
+          description: Diagnóstico de admisión
+        estado:
+          type: string
+          enum: [activa, alta, transferido]
+          description: Estado de la admisión
+        habitacion:
+          type: string
+          description: Número de habitación
+      example:
+        id: 1
+        paciente_id: 1
+        medico_id: 1
+        fecha_ingreso: "2024-01-15T08:00:00Z"
+        fecha_alta: null
+        diagnostico: "Neumonía"
+        estado: "activa"
+        habitacion: "201A"
+
+    Triaje:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID único del triaje
+        paciente_id:
+          type: integer
+          description: ID del paciente
+        nivel_prioridad:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: Nivel de prioridad (1=más urgente, 5=menos urgente)
+        sintomas:
+          type: string
+          description: Síntomas reportados
+        signos_vitales:
+          type: object
+          description: Signos vitales del paciente
+        fecha_triaje:
+          type: string
+          format: date-time
+          description: Fecha y hora del triaje
+        enfermero_id:
+          type: integer
+          description: ID del enfermero que realizó el triaje
+      example:
+        id: 1
+        paciente_id: 1
+        nivel_prioridad: 2
+        sintomas: "Dolor en el pecho, dificultad para respirar"
+        signos_vitales:
+          presion_arterial: "140/90"
+          frecuencia_cardiaca: 95
+          temperatura: 37.2
+        fecha_triaje: "2024-01-15T09:30:00Z"
+        enfermero_id: 5
+
+    GrupoSanguineo:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID único del grupo sanguíneo
+        tipo:
+          type: string
+          description: Tipo de sangre
+        factor_rh:
+          type: string
+          enum: ['+', '-']
+          description: Factor RH
+      example:
+        id: 1
+        tipo: "A"
+        factor_rh: "+"
+
+    Departamento:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID único del departamento
+        nombre:
+          type: string
+          description: Nombre del departamento
+        descripcion:
+          type: string
+          description: Descripción del departamento
+        jefe_departamento_id:
+          type: integer
+          description: ID del médico jefe del departamento
+      example:
+        id: 1
+        nombre: "Emergencias"
+        descripcion: "Departamento de atención de emergencias médicas"
+        jefe_departamento_id: 1
+
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          description: Correo electrónico del usuario
+        password:
+          type: string
+          format: password
+          description: Contraseña del usuario
+      example:
+        email: "dra.garcia@clinica.com"
+        password: "password123"
+
+    LoginResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: Indica si el login fue exitoso
+        token:
+          type: string
+          description: Token JWT para autenticación
+        user:
+          type: object
+          description: Información del usuario autenticado
+      example:
+        success: true
+        token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        user:
+          id: 1
+          email: "dra.garcia@clinica.com"
+          nombres: "María Elena"
+          apellidos: "García López"
+
+paths:
+  # Pacientes
+  /pacientes:
+    get:
+      tags:
+        - Pacientes
+      summary: Obtener todos los pacientes
+      description: Recupera una lista de todos los pacientes registrados
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Lista de pacientes obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Paciente'
+        '401':
+          description: No autorizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    
+    post:
+      tags:
+        - Pacientes
+      summary: Crear un nuevo paciente
+      description: Registra un nuevo paciente en el sistema
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Paciente'
+      responses:
+        '201':
+          description: Paciente creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Paciente'
+        '400':
+          description: Error de validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: No autorizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /pacientes/{id}:
+    get:
+      tags:
+        - Pacientes
+      summary: Obtener paciente por ID
+      description: Recupera la información de un paciente específico
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del paciente
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Paciente encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Paciente'
+        '404':
+          description: Paciente no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: No autorizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags:
+        - Pacientes
+      summary: Actualizar paciente
+      description: Actualiza la información de un paciente existente
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del paciente
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Paciente'
+      responses:
+        '200':
+          description: Paciente actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Paciente'
+        '404':
+          description: Paciente no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400':
+          description: Error de validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    delete:
+      tags:
+        - Pacientes
+      summary: Eliminar paciente
+      description: Elimina un paciente del sistema
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del paciente
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Paciente eliminado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Paciente eliminado exitosamente"
+        '404':
+          description: Paciente no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  # Médicos
+  /medicos:
+    get:
+      tags:
+        - Médicos
+      summary: Obtener todos los médicos
+      description: Recupera una lista de todos los médicos registrados
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Lista de médicos obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Medico'
+        '401':
+          description: No autorizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    post:
+      tags:
+        - Médicos
+      summary: Crear un nuevo médico
+      description: Registra un nuevo médico en el sistema
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Medico'
+      responses:
+        '201':
+          description: Médico creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Medico'
+        '400':
+          description: Error de validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /medicos/{id}:
+    get:
+      tags:
+        - Médicos
+      summary: Obtener médico por ID
+      description: Recupera la información de un médico específico
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del médico
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Médico encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Medico'
+        '404':
+          description: Médico no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags:
+        - Médicos
+      summary: Actualizar médico
+      description: Actualiza la información de un médico existente
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del médico
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Medico'
+      responses:
+        '200':
+          description: Médico actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Medico'
+        '404':
+          description: Médico no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    delete:
+      tags:
+        - Médicos
+      summary: Eliminar médico
+      description: Elimina un médico del sistema
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del médico
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Médico eliminado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Médico eliminado exitosamente"
+        '404':
+          description: Médico no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /medicos/login:
+    post:
+      tags:
+        - Médicos
+      summary: Iniciar sesión de médico
+      description: Autentica un médico y devuelve un token JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login exitoso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Credenciales inválidas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  # Especialidades
+  /especialidades:
+    get:
+      tags:
+        - Especialidades
+      summary: Obtener todas las especialidades
+      description: Recupera una lista de todas las especialidades médicas
+      responses:
+        '200':
+          description: Lista de especialidades obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Especialidad'
+
+    post:
+      tags:
+        - Especialidades
+      summary: Crear una nueva especialidad
+      description: Registra una nueva especialidad médica
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Especialidad'
+      responses:
+        '201':
+          description: Especialidad creada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Especialidad'
+        '400':
+          description: Error de validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /especialidades/{id}:
+    get:
+      tags:
+        - Especialidades
+      summary: Obtener especialidad por ID
+      description: Recupera la información de una especialidad específica
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la especialidad
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Especialidad encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Especialidad'
+        '404':
+          description: Especialidad no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags:
+        - Especialidades
+      summary: Actualizar especialidad
+      description: Actualiza la información de una especialidad existente
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la especialidad
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Especialidad'
+      responses:
+        '200':
+          description: Especialidad actualizada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Especialidad'
+        '404':
+          description: Especialidad no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    delete:
+      tags:
+        - Especialidades
+      summary: Eliminar especialidad
+      description: Elimina una especialidad del sistema
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la especialidad
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Especialidad eliminada exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Especialidad eliminada exitosamente"
+        '404':
+          description: Especialidad no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  # Turnos
+  /turnos:
+    get:
+      tags:
+        - Turnos
+      summary: Obtener todos los turnos
+      description: Recupera una lista de todos los turnos médicos
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Lista de turnos obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Turno'
+
+    post:
+      tags:
+        - Turnos
+      summary: Crear un nuevo turno
+      description: Programa un nuevo turno médico
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Turno'
+      responses:
+        '201':
+          description: Turno creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Turno'
+        '400':
+          description: Error de validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /turnos/{id}:
+    get:
+      tags:
+        - Turnos
+      summary: Obtener turno por ID
+      description: Recupera la información de un turno específico
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del turno
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Turno encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Turno'
+        '404':
+          description: Turno no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags:
+        - Turnos
+      summary: Actualizar turno
+      description: Actualiza la información de un turno existente
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del turno
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Turno'
+      responses:
+        '200':
+          description: Turno actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Turno'
+        '404':
+          description: Turno no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    delete:
+      tags:
+        - Turnos
+      summary: Eliminar turno
+      description: Cancela un turno médico
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del turno
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Turno eliminado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Turno eliminado exitosamente"
+        '404':
+          description: Turno no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  # Subturnos
+  /subturnos:
+    get:
+      tags:
+        - Subturnos
+      summary: Obtener todos los subturnos
+      description: Recupera una lista de todos los subturnos
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Lista de subturnos obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Subturno'
+
+    post:
+      tags:
+        - Subturnos
+      summary: Crear un nuevo subturno
+      description: Crea un nuevo subturno dentro de un turno
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Subturno'
+      responses:
+        '201':
+          description: Subturno creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subturno'
+
+  /subturnos/{id}:
+    get:
+      tags:
+        - Subturnos
+      summary: Obtener subturno por ID
+      description: Recupera la información de un subturno específico
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del subturno
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Subturno encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subturno'
+        '404':
+          description: Subturno no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags:
+        - Subturnos
+      summary: Actualizar subturno
+      description: Actualiza la información de un subturno existente
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del subturno
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Subturno'
+      responses:
+        '200':
+          description: Subturno actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subturno'
+        '404':
+          description: Subturno no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    delete:
+      tags:
+        - Subturnos
+      summary: Eliminar subturno
+      description: Elimina un subturno del sistema
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del subturno
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Subturno eliminado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Subturno eliminado exitosamente"
+
+  # Admisiones
+  /admisiones:
+    get:
+      tags:
+        - Admisión
+      summary: Obtener todas las admisiones
+      description: Recupera una lista de todas las admisiones hospitalarias
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Lista de admisiones obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Admision'
+
+    post:
+      tags:
+        - Admisión
+      summary: Crear una nueva admisión
+      description: Registra una nueva admisión hospitalaria
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Admision'
+      responses:
+        '201':
+          description: Admisión creada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Admision'
+
+  /admisiones/{id}:
+    get:
+      tags:
+        - Admisión
+      summary: Obtener admisión por ID
+      description: Recupera la información de una admisión específica
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la admisión
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Admisión encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Admision'
+        '404':
+          description: Admisión no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags:
+        - Admisión
+      summary: Actualizar admisión
+      description: Actualiza la información de una admisión existente
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la admisión
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Admision'
+      responses:
+        '200':
+          description: Admisión actualizada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Admision'
+
+    delete:
+      tags:
+        - Admisión
+      summary: Eliminar admisión
+      description: Elimina una admisión del sistema
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la admisión
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Admisión eliminada exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Admisión eliminada exitosamente"
+
+  # Triajes
+  /triajes:
+    get:
+      tags:
+        - Triaje
+      summary: Obtener todos los triajes
+      description: Recupera una lista de todos los triajes realizados
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Lista de triajes obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Triaje'
+
+    post:
+      tags:
+        - Triaje
+      summary: Crear un nuevo triaje
+      description: Registra un nuevo triaje médico
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Triaje'
+      responses:
+        '201':
+          description: Triaje creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Triaje'
+
+  /triajes/{id}:
+    get:
+      tags:
+        - Triaje
+      summary: Obtener triaje por ID
+      description: Recupera la información de un triaje específico
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del triaje
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Triaje encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Triaje'
+        '404':
+          description: Triaje no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags:
+        - Triaje
+      summary: Actualizar triaje
+      description: Actualiza la información de un triaje existente
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del triaje
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Triaje'
+      responses:
+        '200':
+          description: Triaje actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Triaje'
+
+    delete:
+      tags:
+        - Triaje
+      summary: Eliminar triaje
+      description: Elimina un triaje del sistema
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del triaje
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Triaje eliminado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Triaje eliminado exitosamente"
+
+  # Departamentos
+  /departamentos:
+    get:
+      tags:
+        - Departamentos
+      summary: Obtener todos los departamentos
+      description: Recupera una lista de todos los departamentos
+      responses:
+        '200':
+          description: Lista de departamentos obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Departamento'
+
+    post:
+      tags:
+        - Departamentos
+      summary: Crear un nuevo departamento
+      description: Registra un nuevo departamento en el sistema
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Departamento'
+      responses:
+        '201':
+          description: Departamento creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Departamento'
+
+  /departamentos/{id}:
+    get:
+      tags:
+        - Departamentos
+      summary: Obtener departamento por ID
+      description: Recupera la información de un departamento específico
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del departamento
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Departamento encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Departamento'
+        '404':
+          description: Departamento no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags:
+        - Departamentos
+      summary: Actualizar departamento
+      description: Actualiza la información de un departamento existente
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del departamento
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Departamento'
+      responses:
+        '200':
+          description: Departamento actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Departamento'
+
+    delete:
+      tags:
+        - Departamentos
+      summary: Eliminar departamento
+      description: Elimina un departamento del sistema
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del departamento
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Departamento eliminado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Departamento eliminado exitosamente"
+
+  # Grupos Sanguíneos
+  /grupos-sanguineos:
+    get:
+      tags:
+        - Grupos Sanguíneos
+      summary: Obtener todos los grupos sanguíneos
+      description: Recupera una lista de todos los tipos de sangre
+      responses:
+        '200':
+          description: Lista de grupos sanguíneos obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GrupoSanguineo'
+
+    post:
+      tags:
+        - Grupos Sanguíneos
+      summary: Crear un nuevo grupo sanguíneo
+      description: Registra un nuevo tipo de sangre
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GrupoSanguineo'
+      responses:
+        '201':
+          description: Grupo sanguíneo creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GrupoSanguineo'
+
+  /grupos-sanguineos/{id}:
+    get:
+      tags:
+        - Grupos Sanguíneos
+      summary: Obtener grupo sanguíneo por ID
+      description: Recupera la información de un grupo sanguíneo específico
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del grupo sanguíneo
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Grupo sanguíneo encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GrupoSanguineo'
+        '404':
+          description: Grupo sanguíneo no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags:
+        - Grupos Sanguíneos
+      summary: Actualizar grupo sanguíneo
+      description: Actualiza la información de un grupo sanguíneo existente
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del grupo sanguíneo
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GrupoSanguineo'
+      responses:
+        '200':
+          description: Grupo sanguíneo actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GrupoSanguineo'
+
+    delete:
+      tags:
+        - Grupos Sanguíneos
+      summary: Eliminar grupo sanguíneo
+      description: Elimina un grupo sanguíneo del sistema
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del grupo sanguíneo
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Grupo sanguíneo eliminado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Grupo sanguíneo eliminado exitosamente"
