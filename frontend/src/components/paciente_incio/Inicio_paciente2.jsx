@@ -1,7 +1,7 @@
 import { Outlet, useParams } from 'react-router-dom';
 import { use, useEffect, useState } from 'react';
 import axios from 'axios';
-import Contactanos from '../home_page/Contactanos';
+import Contactanos from '@components/Contactanos';
 import HeaderPaciente from './HeaderPaciente.jsx';
 import PacientePanelOpciones from './PacientePanelOpciones.jsx';
 

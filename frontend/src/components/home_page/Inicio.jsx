@@ -1,5 +1,5 @@
-import BlocksEspecialidades from './BlocksEspecialidades';
-import CarruselImage from './CarruselImage';
+import BlocksEspecialidades from '../../pages/home/BlocksEspecialidades';
+import CarruselImage from '../../pages/home/CarruselImage';
 import SearchBar from './SearchBar';
 import Nosotros from './Nosotros';
 import Contactanos from './Contactanos';

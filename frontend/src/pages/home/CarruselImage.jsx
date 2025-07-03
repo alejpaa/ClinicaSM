@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import imagen_1 from "../../assets/img_logo_nombre.png";
-import imagen_2 from "../../assets/img_pediatria.png";
-import imagen_3 from "../../assets/img_consulta1.png";
+import imagen_1 from "@assets/img_logo_nombre.png";
+import imagen_2 from "@assets/img_pediatria.png";
+import imagen_3 from "@assets/img_consulta1.png";
 
 const images = [
     imagen_1,

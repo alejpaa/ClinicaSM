@@ -1,7 +1,7 @@
 import { Outlet, useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import Contactanos from '../home_page/Contactanos';
+import Contactanos from '@components/Contactanos';
 import HeaderMedico from './headermedico.jsx';
 import MedicoPanelOpciones from './MedicoPanelOpciones.jsx';
 const MedicoLayout = () => {

@@ -3,7 +3,7 @@
 //import { useRef } from "react"
 import "./Registro.css"
 import { Input } from "./Input"
-import imagen from '../../assets/imgRegistro.jpg';
+import imagen from '@assets/imgRegistro.jpg';
 import { Selector } from "./Selector";
 import { useState } from "react";
 import { useRef } from "react";
