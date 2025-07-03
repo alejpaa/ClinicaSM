@@ -8,7 +8,7 @@ import { Selector } from "./Selector";
 import { useState } from "react";
 import { useRef } from "react";
 import { useEffect } from "react";
-
+import { toast } from 'react-toastify';
 
 
 
@@ -69,6 +69,25 @@ const Registro = ()=>{
             direccion: direccionRef.current.value,
             id_grupo_sanguineo: grupo_sanguineoRef.current.value? tipos_sangre[grupo_sanguineoRef.current.value] : null
         };
+        const campos = [
+        numero_documentoRef,
+        apellido_paternoRef,
+        apellido_maternoRef,
+        nombresRef,
+        correoRef,
+        contraseñaRef,
+        telefonoRef,
+        fechaRef,
+        sexoRef,
+        direccionRef
+    ];
+
+    const algunCampoVacio = campos.some(ref => !ref.current.value.trim());
+    if (algunCampoVacio) {
+        toast.error("Por favor completa todos los campos requeridos.");
+        return;
+    }
+
         try{
             console.log("Datos que envío:", data);
             const response = await fetch("http://localhost:4000/paciente/registrar", { /** cambiar el puerto x el del .env */
@@ -80,7 +99,7 @@ const Registro = ()=>{
             });
             const result = await response.json();
             if(response.status === 201){
-                alert("Paciente registrado exitosamente!");
+                toast.success("Paciente registrado exitosamente!");
             }
             console.log("Respuesta del servidor:", result);
         }catch(error){
@@ -90,7 +109,7 @@ const Registro = ()=>{
     }
 
     return(
-        <div className="div-general">
+        <div className="div-generall">
             <div className="seccion-imagen">
                 <img src={imagen} className="imagen"></img>
             </div>

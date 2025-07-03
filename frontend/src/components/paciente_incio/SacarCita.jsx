@@ -2,7 +2,7 @@ import "./SacarCita.css";
 import { Input } from "../login-registro/Input";
 import { Selector } from "../login-registro/Selector";
 import { useEffect, useRef,useState } from "react";
-
+import { toast } from 'react-toastify';
 
 
 
@@ -159,7 +159,7 @@ export const SacarCita = () => {
         const horaSeleccionada = horaRef.current.value;
 
         if (!horaSeleccionada || !fechaRef.current.value || !doctorRef.current.value || !especialidadRef.current.value) {
-            alert("Por favor, completa todos los campos.");
+            toast.error("Por favor, completa todos los campos.");
             return;
         }
 
@@ -184,7 +184,7 @@ export const SacarCita = () => {
             });
 
             if (response.ok) {
-                alert("Cita médica agendada exitosamente.");
+                toast.success("Cita médica agendada exitosamente.");
                 // Puedes limpiar los campos o redirigir aquí si lo deseas
             } else {
                 const errorData = await response.json();
@@ -192,7 +192,7 @@ export const SacarCita = () => {
             }
         } catch (error) {
             console.error("Error al sacar cita:", error);
-            alert("No se pudo agendar la cita. Inténtalo de nuevo más tarde.");
+            toast.error("No se pudo agendar la cita. Inténtalo de nuevo más tarde.");
         }
     };
 

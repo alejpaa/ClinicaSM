@@ -30,6 +30,9 @@ import { SacarCita } from "./components/paciente_incio/SacarCita.jsx"
 import { HistorialDeCitas } from "./components/paciente_incio/HistorialDeCitas.jsx"
 import CitasProgramadas  from "./components/paciente_incio/CitasProgramadas.jsx"
 
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
 
 
 const App = () => {
@@ -73,6 +76,7 @@ const App = () => {
         </Route>
       
       </Routes>
+      <ToastContainer position="top-right" autoClose={3000} />
     </Router>
   )
 }

@@ -5,6 +5,7 @@ import { FcGoogle } from 'react-icons/fc';
 import { Input } from './Input';
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 
 const Login = () => {
@@ -42,7 +43,7 @@ const Login = () => {
             const data = await response.json();
 
             if (response.ok) {
-                alert("Inicio de sesión exitoso.");
+                toast.success("Inicio de sesión exitoso.");
                 console.log(data);
 
                 if (esMedico) {
@@ -53,7 +54,7 @@ const Login = () => {
                     navigate(`/inicio_paciente/${data.paciente.numero_historia_clinica}`);
                 }
             } else {
-                alert("Error en el login: " + data.error);
+                toast.error("Error en el login: " + data.error);
             }
         } catch (error) {
             console.error("Error al iniciar sesión:", error);
