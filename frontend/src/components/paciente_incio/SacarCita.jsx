@@ -2,6 +2,7 @@ import "./SacarCita.css";
 import { Input } from "../login-registro/Input";
 import { Selector } from "../login-registro/Selector";
 import { useEffect, useRef,useState } from "react";
+import { useParams, useLocation } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 
@@ -9,6 +10,7 @@ import { toast } from 'react-toastify';
 
 export const SacarCita = () => {
 
+    const location = useLocation();
     const id_paciente = localStorage.getItem("id_paciente");
     const [especialidades, setEspecialidades] = useState([]);
     const[doctores, setDoctores] = useState([]);
@@ -16,6 +18,7 @@ export const SacarCita = () => {
     const[horarios, setHorarios] = useState([]);
    const [idMedicoSeleccionado, setIdMedicoSeleccionado] = useState(null);
    const [subTurnoSeleccionado, setSubTurnoSeleccionado] = useState(null);
+   const [especialidadInicial, setEspecialidadInicial] = useState(null);
 
 
     const dniRef = useRef();
@@ -99,6 +102,13 @@ export const SacarCita = () => {
     };
 
     useEffect(() => {
+    // Extraer especialidad de la URL si viene desde una especialidad específica
+    const searchParams = new URLSearchParams(location.search);
+    const especialidadDesdeUrl = searchParams.get('especialidad');
+    if (especialidadDesdeUrl) {
+        setEspecialidadInicial(decodeURIComponent(especialidadDesdeUrl));
+    }
+
     const fetchInicial = async () => {
         const idPaciente = localStorage.getItem("id_paciente");
         if (idPaciente) {
@@ -139,15 +149,27 @@ export const SacarCita = () => {
 
     useEffect(() => {
         if (especialidades.length > 0) {
-            const primeraEspecialidad = especialidades[0].nombre;
-            obtenerDoctoresPorEspecialidad(primeraEspecialidad);
+            let especialidadParaSeleccionar;
+            
+            // Si hay una especialidad inicial desde la URL, úsala
+            if (especialidadInicial) {
+                const especialidadEncontrada = especialidades.find(
+                    esp => esp.nombre.toLowerCase() === especialidadInicial.toLowerCase()
+                );
+                especialidadParaSeleccionar = especialidadEncontrada ? especialidadEncontrada.nombre : especialidades[0].nombre;
+            } else {
+                // Si no, usa la primera especialidad
+                especialidadParaSeleccionar = especialidades[0].nombre;
+            }
+            
+            obtenerDoctoresPorEspecialidad(especialidadParaSeleccionar);
             setTimeout(() => {
                 if (especialidadRef.current) {
-                    especialidadRef.current.value = primeraEspecialidad;
+                    especialidadRef.current.value = especialidadParaSeleccionar;
                 }
             }, 0);
         }
-    }, [especialidades]);
+    }, [especialidades, especialidadInicial]);
 
     useEffect(() => {
     if (idMedicoSeleccionado !== null) {

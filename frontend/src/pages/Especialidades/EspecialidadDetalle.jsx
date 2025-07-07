@@ -8,6 +8,18 @@ const EspecialidadDetalle = () => {
   const [medicos, setMedicos] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const handleReservarCita = () => {
+    const idPaciente = localStorage.getItem('id_paciente');
+    
+    if (idPaciente) {
+      // Pasar la especialidad como parámetro de consulta
+      const especialidadParam = encodeURIComponent(especialidad.nombre);
+      navigate(`/inicio_paciente/${idPaciente}/mis_doctores?especialidad=${especialidadParam}`);
+    } else {
+      navigate('/login');
+    }
+  };
+
   useEffect(() => {
     
 
@@ -240,13 +252,14 @@ const EspecialidadDetalle = () => {
                       </div>
                     </div>
                     
-                    <button className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 hover:-translate-y-1">
+                    <button 
+                      onClick={handleReservarCita}
+                      className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 hover:-translate-y-1"
+                    >
                       Reservar Cita
                     </button>
                     
-                    <p className="text-center text-sm text-gray-500 mt-4">
-                      También puedes llamar al <strong>(01) 123-4567</strong>
-                    </p>
+                    
                   </div>
                 </div>
               </div>
