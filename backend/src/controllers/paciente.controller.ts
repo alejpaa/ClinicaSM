@@ -192,3 +192,102 @@ export const actualizarDatosPaciente = async (req: Request, res: Response) => {
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }};
+
+  export const filtrarProximasCitas = async (req: Request, res: Response) => {
+  try {
+    const { idPaciente, especialidad, fechaInicio, fechaFin } = req.body;
+    console.log("Filtros recibidos:", { idPaciente, especialidad, fechaInicio, fechaFin });
+
+    if (!idPaciente || isNaN(Number(idPaciente))) {
+      res.status(400).json({ error: 'ID de paciente inválido' });
+      return;
+    }
+
+    const citas = await PacienteService.filtrarProximasCitas({
+      idPaciente: Number(idPaciente),
+      especialidad: especialidad ?? null,
+      fechaInicio: fechaInicio ?? null,
+      fechaFin: fechaFin ?? null
+    });
+
+    console.log("Citas encontradas:", citas);
+
+    if (!citas || citas.length === 0) {
+      res.status(404).json({ error: 'No se encontraron citas con los filtros proporcionados' });
+      return;
+    }
+
+    res.status(200).json(citas);
+  } catch (error: any) {
+    console.error("Error en filtrarProximasCitas:", error);
+    res.status(500).json({ error: error.message });
+  }
+};
+export const obtenerEspecialidadesCitasPendientes = async (req: Request, res: Response) => {
+  try {
+    const id_paciente = Number(req.params.id_paciente);
+
+    if (isNaN(id_paciente)) {
+      res.status(400).json({ error: 'ID de paciente inválido, no es un número válido' });
+      return;
+    }
+
+    const especialidades = await PacienteService.obtenerEspecialidadesCitasPendientes(id_paciente);
+
+    if (!especialidades || especialidades.length === 0) {
+      res.status(404).json({ error: 'No se encontraron especialidades para las citas pendientes' });
+      return;
+    }
+
+    res.status(200).json(especialidades);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+export const obtenerMedicosConCitasPendientesPorEspecialidad = async (req: Request, res: Response) => {
+  try {
+    const id_paciente = Number(req.params.id_paciente);
+    let especialidad = req.query.especialidad ? String(req.query.especialidad) : null;
+    if (especialidad === "") especialidad = null;
+
+    if (isNaN(id_paciente)) {
+      res.status(400).json({ error: 'ID de paciente inválido, no es un número válido' });
+      return;
+    }
+
+    const medicos = await PacienteService.obtenerMedicosConCitasPendientesPorEspecialidad(id_paciente, especialidad);
+
+    if (!medicos || medicos.length === 0) {
+      res.status(404).json({ error: 'No se encontraron médicos para la especialidad seleccionada' });
+      return;
+    }
+
+    res.status(200).json(medicos);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+export const anularCita = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const id_cita = Number(req.params.id);
+
+    if (isNaN(id_cita)) {
+      res.status(400).json({ error: 'ID de cita inválido' });
+      return;
+    }
+
+    const fueAnulada = await PacienteService.anularCita(id_cita);
+
+    if (!fueAnulada) {
+      res.status(404).json({ error: 'No se pudo anular la cita (ya anulada o inexistente)' });
+      return;
+    }
+
+    res.status(200).json({ message: 'Cita anulada correctamente' });
+  } catch (error: any) {
+    console.error('Error al anular cita:', error);
+    res.status(500).json({ error: error.message });
+  }
+};

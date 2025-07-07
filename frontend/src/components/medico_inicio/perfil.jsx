@@ -10,7 +10,7 @@ const Perfil = () => {
         {/* Imagen del médico */}
         <div className="bg-gray-100 flex justify-center items-center p-6">
           <img
-            src="https://via.placeholder.com/300x400"
+            src="https://www.stellamaris.com.pe/uploads/shares/medicos/22358.jpg?v=1.0"
             alt={`Foto de ${medico.nombre_medico}`}
             className="rounded-xl shadow-md object-cover h-full max-h-[400px]"
           />

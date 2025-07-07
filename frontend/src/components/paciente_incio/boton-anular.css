@@ -1,0 +1,20 @@
+.btn-anular {
+  background-color: #e53935;
+  color: #fff;
+  border: none;
+  padding: 0.5em 1.2em;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 1em;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(229,57,53,0.08);
+}
+
+.btn-anular:hover,
+.btn-anular:focus {
+  background-color: #b71c1c;
+  box-shadow: 0 4px 16px rgba(229,57,53,0.18);
+  outline: none;
+}
