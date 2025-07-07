@@ -106,10 +106,12 @@ export const SacarCita = () => {
                 const response = await fetch(`http://localhost:4000/paciente/sesion_iniciada/${idPaciente}`, { credentials: 'include' });
                 if (response.ok) {
                     const data = await response.json();
-                    dniRef.current.value = data[0].dni;
-                    apellidoPaternoRef.current.value = data[0].apellido_paterno;
-                    apellidoMaternoRef.current.value = data[0].apellido_materno;
-                    nombresRef.current.value = data[0].nombre;
+                    // Manejar tanto la respuesta como objeto directo o array (compatibilidad)
+                    const paciente = Array.isArray(data) ? data[0] : data;
+                    dniRef.current.value = paciente.dni;
+                    apellidoPaternoRef.current.value = paciente.apellido_paterno;
+                    apellidoMaternoRef.current.value = paciente.apellido_materno;
+                    nombresRef.current.value = paciente.nombre;
                 }
             } catch (err) {
                 console.error("Error paciente:", err);

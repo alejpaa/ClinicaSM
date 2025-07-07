@@ -70,14 +70,38 @@ export class PacienteRepository {
   return rows as any[];
 }
  static buscarPacientePorId = async (id: number): Promise<Paciente | null> => {
-  const [rows] = await pool.execute(
-    `CALL obtenerPacientePorNumHistorial(?);`,
-    [id]
-  );
-  if (Array.isArray(rows) && rows.length > 0) {
-    return rows[0] as Paciente;
+  console.log('Buscando paciente con ID:', id);
+  
+  try {
+    const [rows] = await pool.execute(
+      `CALL obtenerPacientePorNumHistorial(?);`,
+      [id]
+    );
+    
+    console.log('Resultado completo del stored procedure:', rows);
+    console.log('Tipo de rows:', typeof rows);
+    console.log('Es array rows?', Array.isArray(rows));
+    
+    // Los stored procedures de MySQL suelen devolver un array de arrays
+    // El primer elemento contiene los resultados
+    if (Array.isArray(rows) && rows.length > 0) {
+      console.log('Primer elemento de rows:', rows[0]);
+      
+      // Si el primer elemento es un array, tomar el primer elemento de ese array
+      const data = Array.isArray(rows[0]) ? rows[0][0] : rows[0];
+      console.log('Datos finales del paciente:', data);
+      
+      if (data && typeof data === 'object') {
+        return data as Paciente;
+      }
+    }
+    
+    console.log('No se encontró paciente con ID:', id);
+    return null;
+  } catch (error) {
+    console.error('Error en buscarPacientePorId:', error);
+    return null;
   }
-  return null;
 }
 
 static obtenerHistorialCitas = async  (id: number): Promise<any[]> => {

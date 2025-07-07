@@ -19,7 +19,9 @@ const Inicio_paciente2 = () => {
                 
                 if (response.ok) {
                     const data = await response.json();
-                    const nombreCompleto = `${data.nombre} ${data.apellido_paterno}`;
+                    // Manejar tanto la respuesta como objeto directo o array (compatibilidad)
+                    const paciente = Array.isArray(data) ? data[0] : data;
+                    const nombreCompleto = `${paciente.nombre} ${paciente.apellido_paterno}`;
                     setNombreCompleto(nombreCompleto);
                 }
             } catch (error) {

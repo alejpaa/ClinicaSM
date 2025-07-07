@@ -39,18 +39,18 @@ const CarruselImage = () => {
     }, [currentIndex])
 
     return ( 
-        <div class="relative w-auto h-120 overflow-hidden rounded-3xl shadow-lg shadow-blue-200 m-4">
-            <div class="w-full h-0 pb-[44%] relative">
+        <div className="relative w-auto h-140 overflow-hidden rounded-3xl shadow-lg shadow-blue-200 m-4">
+            <div className="w-full h-0 pb-[44%] relative">
                 <img
                     key={currentIndex}
                     src={images[currentIndex]} 
                     alt={`Image ${currentIndex + 1}`} 
-                    class="w-full h-120 object-cover rounded-3xl"
+                    className="w-full h-140 object-cover rounded-3xl"
                 />
             </div>
             <button 
                 onClick={toPrev} 
-                class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-blend-color text-blue-800 rounded-2xl p-2 shadow-lg hover:bg-blue-200">
+                className="absolute top-1/2 left-4 transform -translate-y-1/2 bg-blend-color text-blue-800 rounded-2xl p-2 shadow-lg hover:bg-blue-200">
                 <svg xmlns="http://www.w3.org/2000/svg"
                     className="h-6 w-6 text-gray-800"
                     fill="none"
@@ -64,7 +64,7 @@ const CarruselImage = () => {
             </button>
             <button 
                 onClick={toNext} 
-                class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-blend-color text-blue-800 rounded-2xl p-2 shadow-lg hover:bg-blue-200">
+                className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-blend-color text-blue-800 rounded-2xl p-2 shadow-lg hover:bg-blue-200">
                 <svg xmlns="http://www.w3.org/2000/svg"
                     className="h-6 w-6 text-gray-800"
                     fill="none"
