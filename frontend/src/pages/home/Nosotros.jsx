@@ -27,13 +27,13 @@ const Nosotros = () =>{
             </div>
 
             <div>
-              <img src={doctor} alt="Doctor" className="w-full h-60 object-cover rounded-lg shadow-md mb-4" />
+              <img src={doctor} alt="Doctor" className="w-full h-66 object-cover rounded-lg shadow-md mb-4" />
             </div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-12">
             <div>
-              <img src={enfermera} alt="Enfermera" className="w-full h-60 object-cover rounded-lg shadow-md mb-4" />
+              <img src={enfermera} alt="Enfermera" className="w-full h-66 object-cover rounded-lg shadow-md mb-4" />
             </div>
 
             <div>
