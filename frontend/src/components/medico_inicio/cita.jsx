@@ -124,63 +124,63 @@ const CitasProgramadasDoctor = () => {
 
       {/* Panel derecho - Filtros */}
       <div className="w-2/5 bg-white rounded-2xl shadow-2xl p-6 border border-blue-100 mt-4">
-  {/* Título estilizado */}
-  <div className="flex items-center gap-3 mb-4">
-    <FaCalendarCheck className="text-blue-600 text-xl" />
-    <h2 className="text-xl font-bold text-blue-800">Filtros</h2>
-  </div>
+        {/* Título estilizado */}
+        <div className="flex items-center gap-3 mb-4">
+          <FaCalendarCheck className="text-blue-600 text-xl" />
+          <h2 className="text-xl font-bold text-blue-800">Filtros</h2>
+        </div>
 
-  {/* Fechas desde-hasta */}
-  <div className="mb-4">
-    <div className="flex gap-4">
-      <div className="flex-1">
-        <label className="block text-sm font-medium text-gray-600 mb-1">Desde:</label>
-        <input
-          type="date"
-          value={fechaInicio}
-          onChange={(e) => setFechaInicio(e.target.value)}
-          className="w-full border border-gray-300 rounded-lg px-3 py-2 shadow-sm"
-        />
+        {/* Fechas desde-hasta */}
+        <div className="mb-4">
+          <div className="flex gap-4">
+            <div className="flex-1">
+              <label className="block text-sm font-medium text-gray-600 mb-1">Desde:</label>
+              <input
+                type="date"
+                value={fechaInicio}
+                onChange={(e) => setFechaInicio(e.target.value)}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 shadow-sm"
+              />
+            </div>
+            <div className="flex-1">
+              <label className="block text-sm font-medium text-gray-600 mb-1">Hasta:</label>
+              <input
+                type="date"
+                value={fechaFin}
+                onChange={(e) => setFechaFin(e.target.value)}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 shadow-sm"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Fecha exacta */}
+        <div className="mb-4">
+          <label className="block font-medium text-gray-700 mb-1">Fecha exacta:</label>
+          <input
+            type="date"
+            value={fechaExacta}
+            onChange={(e) => setFechaExacta(e.target.value)}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 shadow-sm"
+          />
+        </div>
+
+        {/* Botones */}
+        <div className="flex flex-col gap-3">
+          <button
+            className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg w-full transition font-semibold shadow"
+            onClick={aplicarFiltros}
+          >
+            Aplicar Filtros
+          </button>
+          <button
+            className="bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded-lg w-full transition font-medium shadow-sm"
+            onClick={limpiarFiltros}
+          >
+            Quitar Filtros
+          </button>
+        </div>
       </div>
-      <div className="flex-1">
-        <label className="block text-sm font-medium text-gray-600 mb-1">Hasta:</label>
-        <input
-          type="date"
-          value={fechaFin}
-          onChange={(e) => setFechaFin(e.target.value)}
-          className="w-full border border-gray-300 rounded-lg px-3 py-2 shadow-sm"
-        />
-      </div>
-    </div>
-  </div>
-
-  {/* Fecha exacta */}
-  <div className="mb-4">
-    <label className="block font-medium text-gray-700 mb-1">Fecha exacta:</label>
-    <input
-      type="date"
-      value={fechaExacta}
-      onChange={(e) => setFechaExacta(e.target.value)}
-      className="w-full border border-gray-300 rounded-lg px-3 py-2 shadow-sm"
-    />
-  </div>
-
-  {/* Botones */}
-  <div className="flex flex-col gap-3">
-    <button
-      className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg w-full transition font-semibold shadow"
-      onClick={aplicarFiltros}
-    >
-      Aplicar Filtros
-    </button>
-    <button
-      className="bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded-lg w-full transition font-medium shadow-sm"
-      onClick={limpiarFiltros}
-    >
-      Quitar Filtros
-    </button>
-  </div>
-</div>
 
 
       {/* Modal */}

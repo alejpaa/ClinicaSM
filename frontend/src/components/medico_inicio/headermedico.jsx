@@ -2,6 +2,7 @@ import React from "react";
 import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import logo from "../../../public/logo/apple-touch-icon.png"; 
 
 const HeaderMedico = ({ nombreMedico }) => {
   const navigate = useNavigate();
@@ -23,10 +24,16 @@ const HeaderMedico = ({ nombreMedico }) => {
       <div className="container mx-auto flex justify-between items-center">
         {/* Logo y título */}
         <div className="flex items-center gap-4">
-          <div className="w-10 h-10 rounded-full bg-white" /> {/* Logo de ejemplo */}
+          <div>
+            <img 
+              src={logo} 
+              alt="Logo Clínica San Marcos"
+              className="w-12 h-12 rounded-full shadow-md"
+            />
+          </div>
           <div>
             <h1 className="text-white text-xl font-semibold">Clínica San Marcos</h1>
-            <p className="text-blue-200 text-sm">{fecha}</p>
+            <h2 className="text-blue-200 text-sm">{fecha}</h2>
           </div>
         </div>
 

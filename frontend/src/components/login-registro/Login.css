@@ -40,7 +40,7 @@
   font-weight: bold;
   text-align: center;
   width: 100%;
-  max-width: 400px;
+  max-width: 600px;
   margin-bottom: 1rem;
 }
 
@@ -56,7 +56,7 @@
   width: 100%;
   max-width: 400px;
   font-style: normal;
-  text-align: left;
+  text-align: center;
   font-size: clamp(1rem, 2.5vw, 1.25rem);
   color: black;
   margin-bottom: 1.5rem;
@@ -69,7 +69,7 @@
   width: 100%;
   max-width: 400px;
   gap: 1.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.8rem;
 }
 
 .input-container {
@@ -224,8 +224,8 @@
 
 /* Imagen responsive */
 .imagen {
-  width: 90%;
-  max-width: 500px;
+  width: 100%;
+  max-width: 560px;
   height: auto;
   border-radius: 20px;
   background-color: rgb(175, 236, 238);
