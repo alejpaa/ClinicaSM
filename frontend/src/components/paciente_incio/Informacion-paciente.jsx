@@ -44,17 +44,18 @@ export const Informacion_paciente = () =>{
                 );
                 if (response.ok) {
                     const data = await response.json();
-                    // Aquí puedes actualizar el estado si es necesario
-                    ApellPaterRef.current.value = data[0].apellido_paterno;
-                    ApellMaterRef.current.value = data[0].apellido_materno;
-                    nombresRef.current.value = data[0].nombre;
-                    correoRef.current.value = data[0].correo;
-                    telefonoRef.current.value = data[0].telefono;
-                    dniRef.current.value = data[0].dni;
-                    direcRef.current.value = data[0].direccion;
-                    fechaNacRef.current.value = data[0].fecha_nacimiento.slice(0, 10);
-                    sexoRef.current.value = data[0].sexo; // Asignar un valor por defecto si es null
-                    sangreRef.current.value = data[0].grupo_sanguineo ? data[0].sexo : "No identificado";
+                    // Manejar tanto la respuesta como objeto directo o array (compatibilidad)
+                    const paciente = Array.isArray(data) ? data[0] : data;
+                    ApellPaterRef.current.value = paciente.apellido_paterno;
+                    ApellMaterRef.current.value = paciente.apellido_materno;
+                    nombresRef.current.value = paciente.nombre;
+                    correoRef.current.value = paciente.correo;
+                    telefonoRef.current.value = paciente.telefono;
+                    dniRef.current.value = paciente.dni;
+                    direcRef.current.value = paciente.direccion;
+                    fechaNacRef.current.value = paciente.fecha_nacimiento.slice(0, 10);
+                    sexoRef.current.value = paciente.sexo; // Asignar un valor por defecto si es null
+                    sangreRef.current.value = paciente.grupo_sanguineo ? paciente.sexo : "No identificado";
                     nuevaContraRef.current.value = "";
                     repetirContraRef.current.value = "";
                     console.log("Información del paciente cargada 2:", data);

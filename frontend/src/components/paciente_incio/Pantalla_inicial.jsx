@@ -9,7 +9,10 @@ export const Pantalla_inicial = () => {
         const obtenerDatosPaciente = async () => {
             try {
                 const idPaciente = localStorage.getItem("id_paciente");
+                console.log("ID del paciente desde localStorage:", idPaciente);
+                
                 if (!idPaciente) {
+                    console.log("No se encontró ID del paciente en localStorage");
                     setNombrePaciente("Usuario");
                     setLoading(false);
                     return;
@@ -23,10 +26,32 @@ export const Pantalla_inicial = () => {
                     credentials: 'include'
                 });
 
+                console.log("Response status:", response.status);
+                
                 if (response.ok) {
                     const data = await response.json();
-                    setNombrePaciente(data.paciente.nombre || "Usuario");
+                    console.log("=== DATOS RECIBIDOS ===");
+                    console.log("Datos completos:", data);
+                    console.log("Tipo de data:", typeof data);
+                    console.log("Es array?:", Array.isArray(data));
+                    
+                    if (data && typeof data === 'object') {
+                        console.log("Todas las propiedades:", Object.keys(data));
+                        console.log("Valor de 'nombre':", data.nombre);
+                        console.log("Valor de 'nombres':", data.nombres);
+                        
+                        // Intentar diferentes campos posibles
+                        const nombre = data.nombre || data.nombres || data.Nombre || data.Nombres || "Usuario";
+                        console.log("Nombre final seleccionado:", nombre);
+                        setNombrePaciente(nombre);
+                    } else {
+                        console.log("Los datos no son un objeto válido");
+                        setNombrePaciente("Usuario");
+                    }
                 } else {
+                    console.log("Error en la respuesta:", response.status);
+                    const errorData = await response.json();
+                    console.log("Error data:", errorData);
                     setNombrePaciente("Usuario");
                 }
             } catch (error) {
@@ -52,12 +77,12 @@ export const Pantalla_inicial = () => {
         <div className="w-full max-w-6xl mx-auto p-4 space-y-8">
             {/* Mensaje de bienvenida */}
             <div className="text-center mb-8">
-                <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-2">
+                <h1 className="text-4xl md:text-5xl font-bold text-blue-500 mb-2">
                     ¡Bienvenido, {nombrePaciente}!
                 </h1>
-                <p className="text-lg text-gray-600">
+                <h2 className="text-lg text-blue-400">
                     Nos alegra tenerte de vuelta. Aquí puedes gestionar tus citas médicas y consultar tu historial.
-                </p>
+                </h2>
             </div>
 
             {/* Carrusel de imágenes */}

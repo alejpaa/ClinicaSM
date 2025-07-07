@@ -63,6 +63,7 @@ export const listarPacientesPorMedico = async (req: Request, res: Response) => {
 export const mostrarPacientePorID = async (req: Request, res: Response) => {
   try {
     const idPaciente = Number(req.params.numero_historia_clinica);
+    console.log('ID paciente recibido:', idPaciente);
 
     if (isNaN(idPaciente)) {
       res.status(400).json({ error: 'ID de paciente inválido, no es un numero valido' });
@@ -70,16 +71,33 @@ export const mostrarPacientePorID = async (req: Request, res: Response) => {
     }
 
     const paciente = await PacienteService.listarIndoPaciente(idPaciente);
+    console.log('Paciente obtenido del servicio:', paciente);
 
     if (!paciente) {
       res.status(404).json({ error: 'Paciente no encontrado' });
       return;
     }
 
-    // enviamos datos sin la contraseña
-    const { contraseña, ...pacienteSeguro } = paciente;
+    // Crear un objeto limpio sin la contraseña
+    const pacienteSeguro = {
+      numero_historia_clinica: paciente.numero_historia_clinica,
+      dni: paciente.dni,
+      correo: paciente.correo,
+      nombre: paciente.nombre,
+      apellido_paterno: paciente.apellido_paterno,
+      apellido_materno: paciente.apellido_materno,
+      fecha_nacimiento: paciente.fecha_nacimiento,
+      direccion: paciente.direccion,
+      telefono: paciente.telefono,
+      sexo: paciente.sexo,
+      id_grupo_sanguineo: paciente.id_grupo_sanguineo,
+      antecedentes_clinicos: paciente.antecedentes_clinicos
+    };
+    
+    console.log('Datos del paciente a enviar:', pacienteSeguro);
     res.status(200).json(pacienteSeguro);
   } catch (error: any) {
+    console.error('Error en mostrarPacientePorID:', error);
     res.status(500).json({ error: error.message });
   }
 }
