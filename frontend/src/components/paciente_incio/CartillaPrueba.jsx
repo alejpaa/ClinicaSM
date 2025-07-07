@@ -1,7 +1,7 @@
 import "./CartillaPrueba.css";
 import { ClipboardList, ChevronDown, ChevronUp } from "lucide-react";
-
-
+import { useState } from "react";
+import "./boton-anular.css"
 /*const dummyCita = {
     fecha_atencion : "2025-08-15T10:00:00",
     doctor: "Dr. Juan Pérez",
@@ -19,6 +19,28 @@ import { ClipboardList, ChevronDown, ChevronUp } from "lucide-react";
 
 
 export const CartillaPrueba = ({cita}) => {
+  const [estado, setEstado] = useState(cita.estado || "pendiente");
+
+  const handleAnular = async () => {
+    try {
+      // Llama a tu endpoint para anular la cita (ajusta la URL y método según tu backend)
+      const response = await fetch(`http://localhost:4000/paciente/cita/anular/${cita.id_admision}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "include"
+      });
+      if (response.ok) {
+        setEstado("anulado");
+      } else {
+        alert("No se pudo anular la cita.");
+      }
+    } catch (error) {
+      alert("Error al anular la cita.");
+    }
+  };
+
   return (
     <div className="contenedor">
       <header className="card__header">
@@ -38,6 +60,19 @@ export const CartillaPrueba = ({cita}) => {
             <p><strong>Doctor: {`${cita.nombre} ${cita.apellido}`}</strong> </p>
             <p><strong>Dias faltantes: {cita.dias_faltantes}</strong> </p>
             <p><strong>Motivo: {cita.motivo}</strong> </p>
+            {cita.estado !== "anulado" ? (
+              <button className="btn-anular" onClick={handleAnular}>
+                Anular
+              </button>
+            ) : (
+              <button className="btn-anular" disabled style={{ cursor: "not-allowed",
+                opacity: 0.5,
+                backgroundColor: "#ccc",
+                color: "#666" }}>
+                Anulado 
+              </button>
+            )}
+
       </div>
     </div>
   );

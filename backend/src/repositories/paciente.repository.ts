@@ -161,4 +161,67 @@ static obtenerCitasProgramadas = async (id : number): Promise<any[]> => {
     ]
   );
 } 
+static async filtrarProximasCitas(filtros: {
+  idPaciente: number,
+  especialidad?: string | null,
+  fechaInicio?: string | null,
+  fechaFin?: string | null
+}): Promise<any[]> {
+  const {
+    idPaciente,
+    especialidad,
+    fechaInicio,
+    fechaFin
+  } = filtros;
+
+  const [rows] = await pool.execute(
+    `CALL filtrar_proximas_citas(?, ?, ?, ?)`,
+    [
+      idPaciente,
+      especialidad === "" ? null : especialidad,
+      fechaInicio || null,
+      fechaFin || null
+    ]
+  );
+  return Array.isArray(rows) && Array.isArray(rows[0]) ? rows[0] : [];
+}
+
+static async obtenerEspecialidadesCitasPendientes(id_paciente: number): Promise<{ id_especialidad: number, nombre: string }[]> {
+  const [rows] = await pool.execute(
+    `CALL obtener_especialidades_citas_pendientes(?)`,
+    [id_paciente]
+  );
+  // El primer elemento suele ser el resultset
+  return Array.isArray(rows) && Array.isArray(rows[0])
+    ? rows[0] as { id_especialidad: number, nombre: string }[]
+    : [];
+}
+
+static async obtenerMedicosConCitasPendientesPorEspecialidad(
+  id_paciente: number,
+  especialidad: string | null
+): Promise<{ id_medico: number, nombre_completo: string }[]> {
+  const [rows] = await pool.execute(
+    `CALL obtener_medicos_con_citas_pendientes_por_especialidadP(?, ?)`,
+    [id_paciente, especialidad === "" ? null : especialidad]
+  );
+  return Array.isArray(rows) && Array.isArray(rows[0])
+    ? rows[0] as { id_medico: number, nombre_completo: string }[]
+    : [];
+}
+
+static async anularCita(id_cita: number): Promise<boolean> {
+  try {
+    const [rows]: any = await pool.execute(
+      `CALL anular_cita(?)`,
+      [id_cita]
+    );
+
+    // Verificamos si afectó alguna fila
+    return true; // Si quieres podrías usar ROW_COUNT() como una mejora.
+  } catch (error) {
+    console.error("Error al anular la cita:", error);
+    return false;
+  }
+}
 }

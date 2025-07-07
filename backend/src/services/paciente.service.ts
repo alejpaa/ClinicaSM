@@ -68,5 +68,28 @@ export class PacienteService {
   await PacienteRepository.actualizarDatosPaciente(id_paciente, datos);
 }
 
-  
+static async filtrarProximasCitas(filtros: {
+  idPaciente: number,
+  especialidad?: string | null,
+  fechaInicio?: string | null,
+  fechaFin?: string | null
+}): Promise<any[]> {
+  return await PacienteRepository.filtrarProximasCitas(filtros);
+}
+
+
+static async obtenerEspecialidadesCitasPendientes(id_paciente: number): Promise<{ id_especialidad: number, nombre: string }[]> {
+  return await PacienteRepository.obtenerEspecialidadesCitasPendientes(id_paciente);
+}
+static async obtenerMedicosConCitasPendientesPorEspecialidad(
+  id_paciente: number,
+  especialidad: string | null
+): Promise<{ id_medico: number, nombre_completo: string }[]> {
+  return await PacienteRepository.obtenerMedicosConCitasPendientesPorEspecialidad(id_paciente, especialidad);
+}
+
+static async anularCita(id_cita: number): Promise<boolean> {
+  return await PacienteRepository.anularCita(id_cita);
+}
+
 }
