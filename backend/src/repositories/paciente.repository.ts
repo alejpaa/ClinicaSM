@@ -121,4 +121,44 @@ static obtenerCitasProgramadas = async (id : number): Promise<any[]> => {
 
     return null;
   }
+
+ static async actualizarDatosPaciente(
+  id_paciente: number,
+  datos: {
+    correo: string,
+    contraseña: string,
+    nombre: string,
+    apellido_paterno: string,
+    apellido_materno: string,
+    direccion: string,
+    telefono: string,
+    id_tipo_sangre: number
+  }
+): Promise<void> {
+  const {
+    correo,
+    contraseña,
+    nombre,
+    apellido_paterno,
+    apellido_materno,
+    direccion,
+    telefono,
+    id_tipo_sangre
+  } = datos;
+
+  await pool.execute(
+    `CALL actualizarDatosPaciente(?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      id_paciente,
+      correo,
+      contraseña,
+      nombre,
+      apellido_paterno,
+      apellido_materno,
+      direccion,
+      telefono,
+      id_tipo_sangre
+    ]
+  );
+} 
 }

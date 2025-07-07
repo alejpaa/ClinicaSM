@@ -7,7 +7,8 @@ import {
   mostrarHistorialCitas, 
   mostrarCitasPendientes, 
   obtenerPacientesubturno,
-  cerrarSesionPaciente
+  cerrarSesionPaciente,
+  actualizarDatosPaciente
 } from "../controllers/paciente.controller";
 import { verificarAuth, verificarPaciente } from "../middleware/auth/auth.middleware";
 
@@ -22,6 +23,8 @@ router.post("/logout", cerrarSesionPaciente);
 router.get('/sesion_iniciada/:numero_historia_clinica', verificarAuth, verificarPaciente, mostrarPacientePorID);
 router.get('/historial_citas/:numero_historia_clinica', verificarAuth, verificarPaciente, mostrarHistorialCitas);
 router.get('/citas_pendientes/:numero_historia_clinica', verificarAuth, verificarPaciente, mostrarCitasPendientes);
+// ruta para actualizar datos del paciente
+router.put('/actualizar/:id_paciente', verificarAuth, verificarPaciente, actualizarDatosPaciente);
 
 // Rutas para médicos que acceden a datos de pacientes
 router.get('/medico/:id', listarPacientesPorMedico);

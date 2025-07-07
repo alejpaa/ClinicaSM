@@ -158,3 +158,19 @@ export const cerrarSesionPaciente = (req: Request, res: Response) => {
   });
   res.status(200).json({ message: 'Sesión cerrada correctamente' });
 };
+
+export const actualizarDatosPaciente = async (req: Request, res: Response) => {
+  try {
+    const id_paciente = Number(req.params.id_paciente);
+
+    if (isNaN(id_paciente)) {
+      res.status(400).json({ error: 'ID de paciente inválido, no es un número válido' });
+      return;
+    }
+
+    await PacienteService.actualizarDatosPaciente(id_paciente, req.body);
+
+    res.status(200).json({ message: 'Datos del paciente actualizados correctamente' });
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }};

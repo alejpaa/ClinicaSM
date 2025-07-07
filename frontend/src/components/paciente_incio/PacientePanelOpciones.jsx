@@ -32,7 +32,7 @@ const PacientePanelOpciones = () => {
       <Card onClick={() => navigate("mis_doctores")} className="hover:shadow-xl cursor-pointer">
         <CardContent className="p-6 flex flex-col items-center gap-2">
           <Stethoscope className="w-8 h-8 text-purple-600" />
-          <span className="text-center font-medium">Mis doctores</span>
+          <span className="text-center font-medium">Sacar Cita</span>
         </CardContent>
       </Card>
     </div>

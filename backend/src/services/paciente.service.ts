@@ -48,6 +48,25 @@ export class PacienteService {
     return datos;
   }
 
+  static async actualizarDatosPaciente(
+  id_paciente: number,
+  datos: {
+    correo: string,
+    contraseña: string,
+    nombre: string,
+    apellido_paterno: string,
+    apellido_materno: string,
+    direccion: string,
+    telefono: string,
+    id_tipo_sangre: number
+  }
+): Promise<void> {
+  // Si quieres hashear la contraseña antes de actualizar:
+  if (datos.contraseña) {
+    datos.contraseña = await bcrypt.hash(datos.contraseña, 10);
+  }
+  await PacienteRepository.actualizarDatosPaciente(id_paciente, datos);
+}
 
   
 }

@@ -4,6 +4,8 @@ import "./Informacion-paciente.css"
 import { FaEdit } from 'react-icons/fa';
 import { FaSave } from 'react-icons/fa';
 import { useEffect,useState,useRef } from "react";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 export const Informacion_paciente = () =>{
 
@@ -45,7 +47,7 @@ export const Informacion_paciente = () =>{
                     // Aquí puedes actualizar el estado si es necesario
                     ApellPaterRef.current.value = data[0].apellido_paterno;
                     ApellMaterRef.current.value = data[0].apellido_materno;
-                    nombresRef.current.value = data[0].nombres;
+                    nombresRef.current.value = data[0].nombre;
                     correoRef.current.value = data[0].correo;
                     telefonoRef.current.value = data[0].telefono;
                     dniRef.current.value = data[0].dni;
@@ -83,6 +85,70 @@ export const Informacion_paciente = () =>{
     };
     fetchTiposSangre();
     }, []);
+
+const handlerActualizarDatos = async () => {
+    const idPaciente = localStorage.getItem("id_paciente");
+    if (!idPaciente) {
+        toast.error("No se encontró el ID del paciente.");
+        return;
+    }
+
+    const actApellPat = ApellPaterRef.current.value;
+    const actApellMat = ApellMaterRef.current.value;
+    const actNombres = nombresRef.current.value;
+    const actCorreo = correoRef.current.value;
+    const actTelefono = telefonoRef.current.value;
+    const actDireccion = direcRef.current.value;
+    const actSangre = tiposSangre.find(grupo => grupo.nombre === sangreRef.current.value)?.id || null;
+
+    // Contraseña
+    let nuevaContra = nuevaContraRef.current.value;
+    let repetirContra = repetirContraRef.current.value;
+    if (nuevaContra || repetirContra) {
+        if (nuevaContra !== repetirContra) {
+            toast.error("Las contraseñas no coinciden.");
+            return;
+        }
+    } else {
+        nuevaContra = null;
+    }
+
+    const datosActualizar = {
+        correo: actCorreo,
+        contraseña: nuevaContra,
+        nombre: actNombres,
+        apellido_paterno: actApellPat,
+        apellido_materno: actApellMat,
+        direccion: actDireccion,
+        telefono: actTelefono,
+        id_tipo_sangre: actSangre
+    };
+
+    try {
+        const response = await fetch(`http://localhost:4000/paciente/actualizar/${idPaciente}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify(datosActualizar)
+        });
+
+        if (response.ok) {
+            toast.success("Datos actualizados correctamente.");
+            // Opcional: recargar datos o refrescar la página
+            setEditandoIdentificacion(false);
+            setEditandoSalud(false);
+            setEditandoContrasena(false);
+
+        } else {
+            const error = await response.json();
+            toast.error(error.message || "No se pudieron actualizar los datos.");
+        }
+    } catch (error) {
+        toast.error("Error al actualizar los datos.");
+    }
+};
 
     return(
         <div className="contenedor">
@@ -138,10 +204,10 @@ export const Informacion_paciente = () =>{
                 
             </section>
             <div className="contenedor-guadar-cambios">
-                <button className="guardar-cambios">
+                <button className="guardar-cambios" onClick={handlerActualizarDatos}>
                 <FaSave style={{ marginRight: '8px' }} />
                 Guardar todos los cambios
-            </button>
+                </button>
             </div>
             
         </div>
