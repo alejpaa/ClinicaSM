@@ -53,7 +53,8 @@ const Registro = ()=>{
             "AB+": 5,
             "AB-": 6,
             "O+": 7,
-            "O-": 8
+            "O-": 8,
+            "No conocido" : 9
         }
 
          const data = {
