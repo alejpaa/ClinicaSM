@@ -18,7 +18,7 @@ import "./boton-anular.css"
 
 
 
-export const CartillaPrueba = ({cita}) => {
+export const CartillaPrueba = ({cita, onCitaActualizada }) => {
   const [estado, setEstado] = useState(cita.estado || "pendiente");
 
   const handleAnular = async () => {
@@ -33,6 +33,7 @@ export const CartillaPrueba = ({cita}) => {
       });
       if (response.ok) {
         setEstado("anulado");
+        onCitaActualizada();
       } else {
         alert("No se pudo anular la cita.");
       }

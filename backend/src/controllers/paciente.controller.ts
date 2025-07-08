@@ -134,12 +134,7 @@ export const mostrarCitasPendientes = async (req: Request, res: Response) => {
 
     const citasPendientes = await PacienteService.listarCitasPendientes(numero_historia_clinica);
 
-    if (!citasPendientes || citasPendientes.length === 0) {
-      res.status(404).json({ error: 'No se encontraron citas pendientes para este paciente' });
-      return;
-    }
-
-    res.status(200).json(citasPendientes);
+     res.status(200).json(citasPendientes ?? []);
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }

@@ -50,6 +50,20 @@ const CitasProgramadas = () => {
         }
     }, [idPaciente]);
 
+    const refrescarCitas = async () => {
+    try {
+        const response = await fetch(`http://localhost:4000/paciente/citas_pendientes/${idPaciente}`, {
+        credentials: 'include'
+        });
+        if (response.ok) {
+        const data = await response.json();
+        setCitas(data);
+        }
+    } catch (error) {
+        console.error("Error al refrescar citas:", error);
+    }
+    };
+
 
     // Handler para cambios en los filtros
     const handleFiltroChange = (e) => {
@@ -100,7 +114,7 @@ const CitasProgramadas = () => {
                 <div className="contenedor-citas-programadas">
                     {citas.map((cita, index) => (
                         <div key={index}>
-                            <CartillaPrueba cita={cita} />
+                            <CartillaPrueba cita={cita} onCitaActualizada={refrescarCitas}/>
                         </div>
                     ))}
                 </div>
